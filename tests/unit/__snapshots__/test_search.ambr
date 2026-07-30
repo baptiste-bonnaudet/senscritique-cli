@@ -1,0 +1,151 @@
+# serializer version: 1
+# name: test_lists_render_as_a_table
+  '''
+  Id	Title	Author	Works	Likes
+  7	Best of 2024	bbo8	12	3
+  
+  '''
+# ---
+# name: test_lists_render_as_json
+  '''
+  [
+    {
+      "id": 7,
+      "title": "Best of 2024",
+      "url": "https://senscritique.com/liste/7",
+      "backdrop_url": null,
+      "like_count": 3,
+      "universe_id": null,
+      "product_count": 12,
+      "author_username": "bbo8"
+    }
+  ]
+  
+  '''
+# ---
+# name: test_people_render_as_a_table
+  '''
+  Id	Name	Professions	Url
+  12	David Lynch	directors, actors	https://senscritique.com/david-lynch
+  
+  '''
+# ---
+# name: test_people_render_as_json
+  '''
+  [
+    {
+      "id": 12,
+      "name": "David Lynch",
+      "url": "https://senscritique.com/david-lynch",
+      "picture_url": null,
+      "professions": [
+        "directors",
+        "actors"
+      ]
+    }
+  ]
+  
+  '''
+# ---
+# name: test_polls_render_as_a_table
+  '''
+  Id	Title	Universe	Url
+  9	Best film of the decade	movie	https://senscritique.com/sondage/9
+  
+  '''
+# ---
+# name: test_polls_render_as_json
+  '''
+  [
+    {
+      "id": 9,
+      "title": "Best film of the decade",
+      "url": "https://senscritique.com/sondage/9",
+      "universe": "movie",
+      "description": null,
+      "cover_url": null
+    }
+  ]
+  
+  '''
+# ---
+# name: test_suggest_renders_a_work_and_a_person_as_a_table
+  '''
+  Kind	Id	Title	Universe	Url
+  work	451178	L'Aurore	movie	
+  person	12	David Lynch		https://senscritique.com/david-lynch
+  
+  '''
+# ---
+# name: test_suggest_renders_as_json
+  '''
+  [
+    {
+      "work": {
+        "id": 451178,
+        "title": "L'Aurore",
+        "original_title": "Sunrise",
+        "year": 1927,
+        "url": null,
+        "rating": 8.1,
+        "universe": "movie"
+      },
+      "contact": null
+    },
+    {
+      "work": null,
+      "contact": {
+        "id": 12,
+        "name": "David Lynch",
+        "url": "https://senscritique.com/david-lynch"
+      }
+    }
+  ]
+  
+  '''
+# ---
+# name: test_users_render_as_a_table
+  '''
+  Username	Display name	Ratings	Followers	Url
+  bbo8	Baptiste	1030	42	https://senscritique.com/bbo8
+  
+  '''
+# ---
+# name: test_users_render_as_csv
+  '''
+  id,username,display_name,url,avatar_url,followers_count,rating_count
+  1,bbo8,Baptiste,https://senscritique.com/bbo8,,42,1030
+  
+  '''
+# ---
+# name: test_works_render_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_works_render_as_json
+  '''
+  [
+    {
+      "id": 451178,
+      "title": "L'Aurore",
+      "original_title": "Sunrise",
+      "year": 1927,
+      "url": null,
+      "rating": 8.1,
+      "universe": "movie"
+    }
+  ]
+  
+  '''
+# ---
+# name: test_works_render_with_rich_when_stdout_is_a_terminal
+  '''
+  Id     ┃ Title    ┃ Original title ┃ Year ┃ Rating ┃ Universe
+  ━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━
+  451178 │ L'Aurore │ Sunrise        │ 1927 │ 8.1    │ movie   
+  
+  '''
+# ---

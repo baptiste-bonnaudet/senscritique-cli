@@ -38,4 +38,5 @@ ENV PATH="/app/.venv/bin:$PATH"
 WORKDIR /app
 USER app
 
-CMD ["python", "-m", "senscritique_cli"]
+ENTRYPOINT ["senscritique"]
+CMD ["--help"]

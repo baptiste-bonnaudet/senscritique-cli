@@ -1,0 +1,76 @@
+# serializer version: 1
+# name: test_discover_json_is_the_model_dumped_faithfully
+  dict({
+    'fresh': dict({
+      'similar': dict({
+        'id': 1,
+        'original_title': 'Sunrise',
+        'rating': 8.1,
+        'title': 'Nosferatu',
+        'universe': 'movie',
+        'url': None,
+        'year': 1927,
+      }),
+      'work': dict({
+        'id': 451178,
+        'original_title': 'Sunrise',
+        'rating': 8.1,
+        'title': "L'Aurore",
+        'universe': 'movie',
+        'url': None,
+        'year': 1927,
+      }),
+    }),
+    'popular': dict({
+      'similar': None,
+      'work': dict({
+        'id': 2,
+        'original_title': 'Sunrise',
+        'rating': 8.1,
+        'title': 'Metropolis',
+        'universe': 'movie',
+        'url': None,
+        'year': 1927,
+      }),
+    }),
+  })
+# ---
+# name: test_discover_renders_as_a_field_value_table
+  '''
+  Fresh	L'Aurore
+  Fresh year	1927
+  Fresh rating	8.1
+  Fresh, similar to	Nosferatu
+  Popular	Metropolis
+  Popular year	1927
+  Popular rating	8.1
+  Popular, similar to	
+  
+  '''
+# ---
+# name: test_discover_renders_with_rich_on_a_terminal
+  '''
+  Fresh                L'Aurore  
+  Fresh year           1927      
+  Fresh rating         8.1       
+  Fresh, similar to    Nosferatu 
+  Popular              Metropolis
+  Popular year         1927      
+  Popular rating       8.1       
+  Popular, similar to            
+  
+  '''
+# ---
+# name: test_discover_table_tolerates_a_missing_pick
+  '''
+  Fresh	L'Aurore
+  Fresh year	1927
+  Fresh rating	8.1
+  Fresh, similar to	Nosferatu
+  Popular	
+  Popular year	
+  Popular rating	
+  Popular, similar to	
+  
+  '''
+# ---

@@ -1,21 +1,22 @@
 [project]
 name = "senscritique_cli"
 version = "0.1.0"
-description = "Senscritique Cli for Python projects"
+description = "Terminal front-end to SensCritique: browse, search and export the catalogue"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 authors = [
     { name = "baptiste.bonnaudet", email = "baptiste.bonnaudet@gmail.com" },
 ]
-keywords = []
+keywords = ["senscritique", "cli", "movies", "tv", "books"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "google-cloud-logging>=3.11",
     "python-json-logger>=3.1",
+    "senscritique>=0.1",
+    "typer>=0.15",
 ]
 
 [project.urls]
@@ -23,7 +24,11 @@ Homepage = "https://github.com/"
 Repository = "https://github.com/"
 
 [project.scripts]
-senscritique_cli = "senscritique_cli.__main__:main"
+senscritique = "senscritique_cli.app:main"
+sc = "senscritique_cli.app:main"
+
+[tool.uv.sources]
+senscritique = { path = "../senscritique-python-library", editable = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -39,6 +44,7 @@ dev = [
     "pytest-cov>=6.0",
     "requests-mock>=1.12",
     "ruff>=0.8",
+    "syrupy>=4.8",
 ]
 
 [tool.ruff]

@@ -1,18 +1,11 @@
-"""Application entry point.
+"""Entry point for ``python -m senscritique_cli``.
 
-Run with ``python -m senscritique_cli`` or the installed ``senscritique_cli`` script.
+The installed console scripts are ``senscritique`` and ``sc``.
 """
 
 from __future__ import annotations
 
-from .logger import build_logger
-
-
-def main() -> int:
-    logger = build_logger(__package__ or "senscritique_cli")
-    logger.info("senscritique_cli started")
-    return 0
-
+from .app import main
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

@@ -90,8 +90,12 @@ is what the API's `contact` actually covers. This sets the precedent: the CLI ma
 rename any API-derived term, and [CONTEXT.md](../CONTEXT.md) records the mapping.
 
 Universes are spelled in kebab-case (`tv-show`, not the API's `tvShow`) and
-translated at the boundary. There is no built-in default; `SENSCRITIQUE_UNIVERSE`
-supplies one when set.
+translated at the boundary. Where a universe is optional, it comes from the
+flag, else `SENSCRITIQUE_UNIVERSE`, else `movie`, which is the same default the
+library's own operations carry. An earlier draft made the CLI refuse to guess
+and error instead, but that put a flag on every ranking and listing command for
+no gain. Commands that legitimately span universes (`search`, `poll browse`,
+`person works`, `browse franchise`) still pass nothing and search everywhere.
 
 ## Output
 
