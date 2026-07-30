@@ -61,7 +61,16 @@ def genre(
             help="A genre id from 'browse genres'. Omit for the whole universe."
         ),
     ] = None,
-    order: Annotated[GenreSort | None, typer.Option("--order")] = None,
+    order: Annotated[
+        GenreSort | None,
+        typer.Option(
+            "--order",
+            help=(
+                "Server-side sort order. The per-user orders need a session "
+                "and do nothing here."
+            ),
+        ),
+    ] = None,
     limit: LimitOpt = None,
     all_: AllOpt = False,
     strict: StrictOpt = False,
@@ -94,7 +103,10 @@ def release(
     year: Annotated[
         int | None, typer.Option("--year", help="Narrow to one release year.")
     ] = None,
-    sort_by: Annotated[ReleaseSort | None, typer.Option("--sort-by")] = None,
+    sort_by: Annotated[
+        ReleaseSort | None,
+        typer.Option("--sort-by", help="Server-side sort order."),
+    ] = None,
     limit: LimitOpt = None,
     all_: AllOpt = False,
     strict: StrictOpt = False,
@@ -187,7 +199,16 @@ def franchise(
         ),
     ],
     universe: UniverseOpt = None,
-    order: Annotated[GroupSort | None, typer.Option("--order")] = None,
+    order: Annotated[
+        GroupSort | None,
+        typer.Option(
+            "--order",
+            help=(
+                "Server-side sort order. The per-user orders need a session "
+                "and do nothing here."
+            ),
+        ),
+    ] = None,
     limit: LimitOpt = None,
     all_: AllOpt = False,
     strict: StrictOpt = False,
@@ -268,7 +289,10 @@ def streaming(
             "--popular/--no-popular", help="Only popular works, or exclude them."
         ),
     ] = None,
-    order: Annotated[StreamingSort | None, typer.Option("--order")] = None,
+    order: Annotated[
+        StreamingSort | None,
+        typer.Option("--order", help="Server-side sort order."),
+    ] = None,
     limit: LimitOpt = None,
     all_: AllOpt = False,
     strict: StrictOpt = False,

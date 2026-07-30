@@ -19,8 +19,13 @@ make format      # ruff format
 make typecheck   # mypy
 make test        # pytest (unit)
 make check       # lint + typecheck + test
+make docs        # regenerate docs/COMMANDS.md from the CLI
 make run         # run the app
 ```
+
+`docs/COMMANDS.md` is generated, never edited by hand. Adding or changing a
+command means running `make docs`; a unit test fails when it is stale, and
+another fails when any flag has no help text.
 
 ```bash
 make docker      # build the Docker image

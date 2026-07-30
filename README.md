@@ -53,7 +53,9 @@ sc --install-completion
 
 ## Commands
 
-Operations are grouped under domain nouns, one level deep.
+Operations are grouped under domain nouns, one level deep. Every flag of every
+command is listed in the [command reference](docs/COMMANDS.md), which is
+generated from the CLI itself, and `--help` says the same thing at the prompt.
 
 | Command | What it does |
 | --- | --- |
@@ -97,6 +99,64 @@ in the library's roadmap and will appear here automatically when it maps them.
 No command resolves a title to a work: that would cost an extra rate-limited
 request and risk operating on the wrong work silently. Use `search` to find an
 id, then pass the id or the SensCritique URL to any other command.
+
+## Recipes
+
+**Find something, then act on its id.** This two-step motion is the whole tool.
+Search returns ids in the first column; every other command takes one, or the
+SensCritique URL it came with.
+
+```bash
+sc search "blade runner" -u movie --limit 5
+sc work details 7938578
+sc work reviews 7938578 --sort-by LIKE_POSITIVE_COUNT --limit 10
+```
+
+**Everything a director made.** People are searched separately from works, and
+`--profession` narrows a person's credits to one role. The valid tags for a
+person are the professions listed by `person show`.
+
+```bash
+sc search people "Denis Villeneuve" --limit 3
+sc person works 42786 --profession directors --limit 20
+```
+
+**Export a collection to a spreadsheet.** Reading and exporting are the same
+command. `--all` walks every page, which is the slow, explicit path.
+
+```bash
+sc user collection bbo8 -u movie --all -f csv -o collection.csv
+```
+
+**Feed a pipeline.** `ndjson` gives one object per line, and stdout stays clean
+because notices, progress and logs all go to stderr.
+
+```bash
+sc top chart movie --limit 50 -f ndjson | jq -r 'select(.work.rating > 8.4) | .work.title'
+```
+
+**Browse a universe by genre.** Genre ids differ per universe, so list them
+first; the filters never take labels.
+
+```bash
+sc browse genres tv-show
+sc browse genre tv-show 9758 --order RATING_DESC --limit 10
+```
+
+**Check what is streaming.** Provider ids come from `browse providers`, and the
+year and rating filters are inclusive bounds passed twice.
+
+```bash
+sc browse providers
+sc browse streaming movie --provider 1 --year 2020 --year 2025 --rating 7 --rating 10
+```
+
+**Use it in CI.** `--strict` turns a skipped malformed item into exit 6 instead
+of a warning, which is what you want in a drift canary.
+
+```bash
+sc list items 27708 --all --strict -f json -o list.json || echo "failed with $?"
+```
 
 ## Output
 

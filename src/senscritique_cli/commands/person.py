@@ -101,7 +101,16 @@ def works(
             ),
         ),
     ] = None,
-    order: Annotated[ContactProductSort | None, typer.Option("--order")] = None,
+    order: Annotated[
+        ContactProductSort | None,
+        typer.Option(
+            "--order",
+            help=(
+                "Server-side sort order. The per-user orders need a session "
+                "and do nothing here."
+            ),
+        ),
+    ] = None,
     limit: LimitOpt = None,
     all_: AllOpt = False,
     strict: StrictOpt = False,

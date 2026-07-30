@@ -25,6 +25,13 @@ limiter, and verified by hand on 2026-07-30 while building the CLI:
 Assert shapes and exit codes, never exact titles or ratings, which change under
 the CLI's feet.
 
+## A man page
+
+`docs/COMMANDS.md` is generated from the CLI and the README carries the
+recipes, but there is no `man sc`. Typer has no man output of its own, so this
+means either rendering the same tree from `_reference.py` into roff, or running
+the Markdown through pandoc at release time.
+
 ## Universes beyond the three the library maps
 
 The CLI supports whatever `senscritique.Universe` exposes. Game, comic, album
