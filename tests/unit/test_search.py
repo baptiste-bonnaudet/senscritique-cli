@@ -373,3 +373,28 @@ def test_suggest_universe_falls_back_to_the_environment(
     invoke("search", "suggest", "dun")
 
     assert fake.call("autocomplete").kwargs["universe"] is Universe.BOOK
+
+
+def test_a_query_that_names_a_subcommand_resolves_to_the_subcommand(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    """The cost of the bare form: 'users' is a subcommand before it is a query.
+
+    It fails loudly rather than quietly searching for the wrong thing, and
+    'search works users' is the way to mean the word.
+    """
+    result = invoke("search", "users")
+
+    assert result.exit_code == 2
+    assert fake.calls == []
+
+
+def test_the_explicit_form_searches_for_a_colliding_title(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["search"] = [work()]
+
+    result = invoke("search", "works", "users")
+
+    assert result.exit_code == 0
+    assert fake.call("search").args == ("users",)

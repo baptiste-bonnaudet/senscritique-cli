@@ -73,6 +73,16 @@ Three placements are worth explaining:
   111 is `top chart <universe>` and not the shorter `top <universe>`: a Click
   group parses its first positional as a subcommand name, so the two cannot
   coexist.
+- **`search <query>`** hits that same wall, since the group also holds `search
+  users` and friends. Here the bare form was kept rather than renamed, because
+  searching is the most-typed command in the tool and `sc search dune` is how
+  people will reach for it. A group class sends an unrecognised first argument
+  to the `works` command, so `sc search dune` and `sc search works dune` are the
+  same thing. The cost is that a query colliding with a subcommand name resolves
+  to the subcommand: `sc search users` is a usage error about a missing query,
+  not a search for the word "users", which needs `sc search works users`. It
+  fails loudly rather than quietly doing the wrong thing, and both behaviours
+  are pinned by tests.
 - **`discover`** stays at the top level rather than under `browse`, because it is
   the entry point people reach for most casually.
 

@@ -20,7 +20,7 @@ Every command accepts these.
 
 ## search
 
-Find works, users, lists, polls and people.
+Find works, users, lists, polls and people. A bare query searches works, so 'sc search dune' is 'sc search works dune'.
 
 ### `sc search works <query>`
 

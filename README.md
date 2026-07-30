@@ -59,7 +59,7 @@ generated from the CLI itself, and `--help` says the same thing at the prompt.
 
 | Command | What it does |
 | --- | --- |
-| `search <query>` | Search works |
+| `search <query>` | Search works (shorthand for `search works <query>`) |
 | `search users <query>` | Search user accounts |
 | `search lists <query>` | Search lists |
 | `search polls <query>` | Search polls |

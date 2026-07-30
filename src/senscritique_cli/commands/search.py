@@ -24,7 +24,10 @@ from ..options import (
 from ..render import WORK_COLUMNS, OutputFormat, col, emit_records
 
 app = typer.Typer(
-    help="Find works, users, lists, polls and people.",
+    help=(
+        "Find works, users, lists, polls and people. A bare query searches "
+        "works, so 'sc search dune' is 'sc search works dune'."
+    ),
     no_args_is_help=True,
     cls=default_command_group("works"),
 )
