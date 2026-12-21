@@ -90,7 +90,7 @@ Three placements are worth explaining:
 
 The command is `senscritique`, with `sc` installed as a second console script for
 interactive use. The distribution is `senscritique-cli` and the import package is
-`senscritique_cli`, matching the library's `senscritique` import name.
+`senscritique_cli`: the library's import name with a `_cli` suffix.
 
 The CLI says **person** where the library says `contact`. The library's name is
 faithful to the GraphQL API and stays internal; the user-facing layer gets the
@@ -188,6 +188,12 @@ fight over stderr.
   flags override them.
 - **UI in English**, while the data stays exactly as SensCritique returns it. No
   translation and no timezone conversion of the library's Paris calendar dates.
+- **Shared flags are repeated per command.** Typer builds options from each
+  function's signature, so factoring `--format`, `--output`, `--verbose`,
+  `--log-json` (and `--strict` where it applies) into a decorator would mean rewriting
+  `__signature__`, and a root callback would move them before the subcommand
+  (`sc -f json search dune`). The `Annotated` aliases in `options.py` keep the
+  repetition to one line per flag.
 
 ## Testing
 
