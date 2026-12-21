@@ -7,7 +7,11 @@ from typing import Annotated
 import typer
 from senscritique import GenreSort, GroupSort, ReleaseSort, StreamingSort
 
-from ..client import build_client, default_universe, resolve_universe
+from ..client import (
+    build_client,
+    resolve_universe,
+    resolve_universe_optional,
+)
 from ..options import (
     AllOpt,
     FormatOpt,
@@ -223,12 +227,13 @@ def franchise(
     the library does not map yet are skipped leniently.
     """
     start(fmt, verbose, log_json)
-    chosen = universe or default_universe()
-    library_universe = chosen.to_library() if chosen is not None else None
     with build_client() as sc:
         works = collect(
             sc.group_products(
-                franchise_id, library_universe, order=order, strict=strict
+                franchise_id,
+                resolve_universe_optional(universe),
+                order=order,
+                strict=strict,
             ),
             limit=limit,
             all_=all_,
