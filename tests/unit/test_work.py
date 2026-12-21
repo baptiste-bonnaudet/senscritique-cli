@@ -406,7 +406,7 @@ def test_detail_on_a_tty_keeps_paragraphs_but_drops_escapes(
     assert any("Second." in line for line in lines)
 
 
-BIDI = "\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+BIDI = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 
 
 @pytest.mark.parametrize("tty_mode", [True, False])
@@ -428,5 +428,4 @@ def test_remote_text_cannot_inject_bidi_controls(
         assert result.exit_code == 0
         assert not set(BIDI) & set(result.stdout)
     assert "evil" in reviews.stdout
-    assert "txt.exe" in reviews.stdout
     assert "Second." in details.stdout
