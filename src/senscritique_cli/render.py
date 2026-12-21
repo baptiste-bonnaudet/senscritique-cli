@@ -198,8 +198,12 @@ def _plain(value: str) -> str:
     return _CONTROL.sub(" ", value)
 
 
-def _cell(value: object) -> Text:
-    return Text(_plain(text(value)))
+_CONTROL_BUT_NEWLINE: Final = re.compile(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]")
+
+
+def _cell(value: object, *, keep_newlines: bool = False) -> Text:
+    pattern = _CONTROL_BUT_NEWLINE if keep_newlines else _CONTROL
+    return Text(pattern.sub(" ", text(value)))
 
 
 def _write_table(
@@ -231,7 +235,7 @@ def _write_detail(
     table.add_column(style="bold", no_wrap=True)
     table.add_column(overflow="fold")
     for column in columns:
-        table.add_row(column.header, _cell(column.get(record)))
+        table.add_row(column.header, _cell(column.get(record), keep_newlines=True))
     _console(stream).print(table)
 
 

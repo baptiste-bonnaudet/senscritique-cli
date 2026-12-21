@@ -389,3 +389,16 @@ def test_remote_text_cannot_inject_escapes_in_plain_output(
     assert result.exit_code == 0
     assert "\x1b" not in result.stdout
     assert "\x07" not in result.stdout
+
+
+def test_detail_on_a_tty_keeps_paragraphs_but_drops_escapes(
+    tty: None, invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["work_details"] = work_details(synopsis="First.\n\x1b[2JSecond.")
+
+    result = invoke("work", "details", "451178")
+
+    assert result.exit_code == 0
+    assert "\x1b[2J" not in result.stdout
+    lines = result.stdout.splitlines()
+    assert any("First." in line and "Second." not in line for line in lines)
