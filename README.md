@@ -42,10 +42,10 @@ uv sync          # creates .venv and installs everything, including the library
 uv run sc --help
 ```
 
-Neither package is on PyPI (`senscritique` there is an unrelated project), so uv
-installs the library from its GitHub repository at the commit pinned in
-`pyproject.toml`. Moving to a newer library means changing that
-`rev` and running `uv lock`.
+Neither package is on PyPI (`senscritique` there is an unrelated project), so the
+library is a direct `git+https` dependency pinned to one commit in
+`pyproject.toml`. Moving to a newer library means changing that commit and
+running `uv lock`.
 
 Shell completion:
 

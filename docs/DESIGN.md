@@ -202,14 +202,14 @@ stays out of default CI, mirroring the library's arrangement.
 
 ## Relationship to the library
 
-The CLI depends on `senscritique>=0.1`, and `[tool.uv.sources]` points uv at the
-library's GitHub repository, pinned to one commit, so a fresh clone and CI
-resolve the same library. Picking up library changes means bumping that `rev`.
+The CLI depends on the library as a direct `git+https` reference pinned to one
+commit, so uv, pip, a fresh clone and CI all resolve the same library. Picking up
+library changes means bumping that commit.
 
 **Neither package is published to PyPI.** The `senscritique` name there belongs
-to an unrelated project, and a published wheel carries only the
-`senscritique>=0.1` requirement, never the git source, so a PyPI install would
-pull the wrong library. Releases go to GitHub and installs use `git+https`.
+to an unrelated project, so a name-only requirement would pull the wrong library,
+and PyPI refuses packages with direct references anyway. Releases go to GitHub
+and installs use `git+https`.
 
 The CLI does not work around library gaps: missing universes and unmapped fields
 are the library's to fix. Authenticated operations exist in the library and are
