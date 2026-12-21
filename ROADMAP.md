@@ -41,14 +41,15 @@ needs the new kebab-case spellings.
 
 ## Authenticated operations
 
-The library now handles credentials. `AuthenticatedSensCritique` logs in with an
+The library now handles credentials, and the commit `pyproject.toml` pins
+already ships it, so this is CLI work only. `AuthenticatedSensCritique` logs in with an
 email and a password, holds the session in memory, and adds thirteen writes
 (rate, wishlist, mark finished, set the finished date, recommend, set in
 progress, like a person, and the undo of each) plus four reads that need a
 session. See the library's
-[docs/api/auth.md](../senscritique-python-library/docs/api/auth.md) for the
+[docs/api/auth.md](https://github.com/baptiste-bonnaudet/senscritique-python-library/blob/4689534e1d9715d37abc8c90c050c6e85c00751b/docs/api/auth.md) for the
 verified contract and
-[ADR 0001](../senscritique-python-library/docs/adr/0001-authenticated-writes.md)
+[ADR 0001](https://github.com/baptiste-bonnaudet/senscritique-python-library/blob/4689534e1d9715d37abc8c90c050c6e85c00751b/docs/adr/0001-authenticated-writes.md)
 for why it landed as an opt-in subclass rather than in the default client.
 
 Two things become possible here, and they are separable.
@@ -94,11 +95,3 @@ offer `sc login` as a first-run experience.
   a message that says what to do, rather than a generic API error.
 - Rating a work also marks it finished, and removing the rating does not unmark
   it. The help text has to say so, because the behaviour surprises people.
-
-## Docker
-
-`make docker` runs `uv sync --locked`, and the lockfile resolves `senscritique`
-to `../senscritique-python-library`, which is outside the build context. The
-image cannot build until the library is on PyPI. This is the same "publish the
-library first" constraint DESIGN.md already records, so the Dockerfile is left
-honest rather than diverged from the lockfile.

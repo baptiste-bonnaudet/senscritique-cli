@@ -2,7 +2,7 @@
 
 A terminal front-end to [SensCritique](https://www.senscritique.com), and just
 as usable as a data-export tool. It wraps the
-[`senscritique`](../senscritique-python-library) Python library and exposes
+[`senscritique`](https://github.com/baptiste-bonnaudet/senscritique-python-library) Python library and exposes
 essentially every read-only operation it offers, rendering results for a human
 by default and writing machine formats on request.
 
@@ -38,12 +38,13 @@ They are the same program.
 From a checkout:
 
 ```bash
-uv sync          # creates .venv and installs everything, including the sibling library
+uv sync          # creates .venv and installs everything, including the library
 uv run sc --help
 ```
 
-Locally the library comes from `../senscritique-python-library` as an editable
-path dependency, so library changes are picked up without a release.
+Until the library is on PyPI, uv installs it from its GitHub repository at the
+commit pinned in `pyproject.toml`. Moving to a newer library means changing that
+`rev` and running `uv lock`.
 
 Shell completion:
 

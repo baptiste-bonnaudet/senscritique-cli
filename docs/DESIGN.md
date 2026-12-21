@@ -203,12 +203,14 @@ stays out of default CI, mirroring the library's arrangement.
 
 ## Relationship to the library
 
-The CLI depends on `senscritique>=0.1` from PyPI. Locally, `[tool.uv.sources]`
-overrides that with an editable path to the sibling checkout, so library changes
-are picked up without a release.
+The CLI depends on `senscritique>=0.1`. Until the library is on PyPI,
+`[tool.uv.sources]` points uv at its GitHub repository, pinned to one commit, so
+a fresh clone and CI resolve the same library. Picking up library changes means
+bumping that `rev`.
 
 This means **the library must be published to PyPI before the CLI can be
-released**, though not before it can be built.
+released**, though not before it can be built: a published wheel carries only
+the `senscritique>=0.1` requirement, never the git source.
 
 The CLI does not work around library gaps. Missing universes, unmapped fields and
 auth-gated operations are the library's to fix, and the CLI simply exposes what
