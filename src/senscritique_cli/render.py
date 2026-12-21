@@ -101,9 +101,7 @@ def _list_label(record: Any) -> object:
 #: calls its label ``title``).
 LIST_COLUMNS: Final[Columns] = (
     col("Id", "id"),
-    col(
-        "Label", lambda lst: getattr(lst, "label", None) or getattr(lst, "title", None)
-    ),
+    col("Label", _list_label),
     col("Author", "author_username"),
     col("Works", "product_count"),
     col("Url", "url"),

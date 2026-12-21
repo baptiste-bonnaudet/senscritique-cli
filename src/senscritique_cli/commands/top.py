@@ -57,6 +57,8 @@ _SUBTYPE_TO_LIBRARY: Final[dict[TopSubtype, str]] = {
 #: A ``TopChartEntry`` nests its work rather than being one, hence ``nested``.
 CHART_COLUMNS: Columns = (col("#", "position"), *nested(WORK_COLUMNS, "work"))
 
+TOP_TEN_COLUMNS: Columns = (*LIST_COLUMNS, col("Description", "description"))
+
 
 @app.command()
 def chart(
@@ -97,4 +99,4 @@ def ten(
     start(fmt, verbose, log_json)
     with build_client() as sc:
         summary = sc.top10_list(resolve_universe(universe))
-    emit_record(summary, LIST_COLUMNS, fmt=fmt, output=output)
+    emit_record(summary, TOP_TEN_COLUMNS, fmt=fmt, output=output)
