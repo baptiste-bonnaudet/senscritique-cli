@@ -427,3 +427,6 @@ def test_remote_text_cannot_inject_bidi_controls(
     for result in (reviews, details):
         assert result.exit_code == 0
         assert not set(BIDI) & set(result.stdout)
+    assert "evil" in reviews.stdout
+    assert "txt.exe" in reviews.stdout
+    assert "Second." in details.stdout
