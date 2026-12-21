@@ -96,7 +96,8 @@ generated from the CLI itself, and `--help` says the same thing at the prompt.
 Universes are spelled `movie`, `tv-show` and `book`. Where a command takes one
 and you omit it, it comes from `SENSCRITIQUE_UNIVERSE`, falling back to `movie`.
 The other four SensCritique universes (game, comic, album, track) are deferred
-in the library's roadmap and will appear here automatically when it maps them.
+in the library's roadmap; adding them here means extending `UniverseChoice`
+once the library maps them.
 
 No command resolves a title to a work: that would cost an extra rate-limited
 request and risk operating on the wrong work silently. Use `search` to find an

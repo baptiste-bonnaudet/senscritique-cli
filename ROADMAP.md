@@ -35,14 +35,15 @@ the Markdown through pandoc at release time.
 ## Universes beyond the three the library maps
 
 The CLI supports whatever `senscritique.Universe` exposes. Game, comic, album
-and track are deferred in the library's own roadmap, and they appear here for
-free when it grows: `UniverseChoice` in `client.py` is the only place that
-needs the new kebab-case spellings.
+and track are deferred in the library's own roadmap. When it maps them,
+`UniverseChoice` in `client.py` is the only place that needs the new kebab-case
+spellings.
 
 ## Authenticated operations
 
-The library now handles credentials, and the commit `pyproject.toml` pins
-already ships it, so this is CLI work only. `AuthenticatedSensCritique` logs in with an
+The library now handles credentials. The library commit pinned in
+`pyproject.toml` (4689534 at the time of writing) already ships it, so this is
+CLI work only. `AuthenticatedSensCritique` logs in with an
 email and a password, holds the session in memory, and adds thirteen writes
 (rate, wishlist, mark finished, set the finished date, recommend, set in
 progress, like a person, and the undo of each) plus four reads that need a

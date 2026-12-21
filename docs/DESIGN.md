@@ -22,8 +22,8 @@ they get an `--all` flag.
 
 The CLI supports the three universes the library maps today (`movie`, `tv-show`,
 `book`). The other four (game, comic, album, track) are deferred in the library's
-own roadmap; the CLI does not anticipate them or maintain a parallel mapping, and
-they appear here automatically when the library grows.
+own roadmap; the CLI does not anticipate them, and supporting them means adding
+their spellings to `UniverseChoice` once the library maps them.
 
 ## Command surface
 
