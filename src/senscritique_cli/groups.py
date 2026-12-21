@@ -7,6 +7,8 @@ alongside its subcommands.
 
 from __future__ import annotations
 
+import os
+import sys
 from typing import Any, ClassVar
 
 import typer
@@ -16,8 +18,17 @@ import typer
 from typer._click import Command, Context
 from typer.core import TyperGroup
 
-from .errors import is_library_error, report
-from .options import report_skips
+from .errors import ExitCode, is_library_error, report
+from .options import note, report_skips
+
+
+def _silence_stdout() -> None:
+    # Downstream closed the pipe (`| head`); stop the interpreter's final flush failing.
+    try:
+        fd = sys.stdout.fileno()
+    except (AttributeError, OSError, ValueError):
+        return
+    os.dup2(os.open(os.devnull, os.O_WRONLY), fd)
 
 
 class RootGroup(TyperGroup):
@@ -30,6 +41,12 @@ class RootGroup(TyperGroup):
     def invoke(self, ctx: Context) -> Any:
         try:
             return super().invoke(ctx)
+        except KeyboardInterrupt:
+            note("Interrupted.")
+            raise typer.Exit(130) from None
+        except BrokenPipeError:
+            _silence_stdout()
+            raise typer.Exit(ExitCode.OK) from None
         except Exception as exc:
             if not is_library_error(exc):
                 raise  # usage errors, --help and bugs keep their own handling

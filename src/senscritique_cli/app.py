@@ -7,18 +7,14 @@ here once; adding a command to a group never touches this file.
 
 from __future__ import annotations
 
-import os
-import sys
 from typing import Annotated
 
 import typer
 
 from . import __version__
 from .commands import browse, discover, lists, person, poll, search, top, user, work
-from .errors import ExitCode
 from .groups import RootGroup
 from .logger import configure_logging
-from .options import note
 
 app = typer.Typer(
     cls=RootGroup,
@@ -68,12 +64,4 @@ def root(
 
 def main() -> None:
     """Console-script entry point for both ``senscritique`` and ``sc``."""
-    try:
-        app()
-    except KeyboardInterrupt:
-        note("Interrupted.")
-        raise SystemExit(130) from None
-    except BrokenPipeError:
-        # Downstream closed the pipe (`| head`); say nothing and succeed.
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
-        raise SystemExit(ExitCode.OK) from None
+    app()

@@ -24,6 +24,7 @@ from senscritique_cli.client import UniverseChoice
 from senscritique_cli.errors import CliError, ExitCode
 from senscritique_cli.groups import RootGroup
 from senscritique_cli.options import DEFAULT_LIMIT, collect
+from tests.unit.conftest import FakeSensCritique
 
 
 def work(**overrides: object) -> WorkSummary:
@@ -228,6 +229,53 @@ def test_library_failures_reach_the_shell_as_exit_codes(runner: CliRunner) -> No
 
     assert result.exit_code == ExitCode.TRANSPORT
     assert "senscritique: SensCritique request failed (HTTP 502)." in result.stderr
+
+
+def test_a_closed_pipe_exits_cleanly(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["search"] = BrokenPipeError()
+
+    result = invoke("search", "dune")
+
+    assert result.exit_code == ExitCode.OK
+    assert result.stderr == ""
+
+
+def test_an_interrupt_says_so_and_exits_130(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["search"] = KeyboardInterrupt()
+
+    result = invoke("search", "dune")
+
+    assert result.exit_code == 130
+    assert "Interrupted." in result.stderr
+
+
+def test_a_bad_rate_limit_is_a_usage_error_through_the_cli(
+    invoke: Callable[..., Result], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv(client.ENV_RATE_LIMIT, "soon")
+
+    result = invoke("search", "dune")
+
+    assert result.exit_code == ExitCode.USAGE
+    assert client.ENV_RATE_LIMIT in result.stderr
+
+
+def test_build_client_applies_the_rate_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(client.ENV_RATE_LIMIT, "4")
+    built: dict[str, object] = {}
+
+    def capture(**kwargs: object) -> object:
+        built.update(kwargs)
+        return object()
+
+    monkeypatch.setattr(client, "SensCritiqueSync", capture)
+    client.build_client()
+
+    assert built == {"rate_limit": client.rate_limit()}
 
 
 # -- environment defaults ---------------------------------------------------
