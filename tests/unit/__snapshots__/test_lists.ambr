@@ -31,29 +31,31 @@
 # ---
 # name: test_show_renders_as_a_field_value_table
   '''
+  Id	12345
   Label	Essential silent films
   Author	bbo8
-  Description	A tour of cinema before sound.
   Works	42
+  Url	https://www.senscritique.com/liste/essential_silent_films/12345
+  Description	A tour of cinema before sound.
   Official	false
   Ordered	true
   Created	2020-01-01T00:00:00+00:00
   Last updated	2020-06-15T00:00:00+00:00
-  Url	https://www.senscritique.com/liste/essential_silent_films/12345
   
   '''
 # ---
 # name: test_show_renders_with_rich_on_a_terminal
   '''
+  Id            12345                                                          
   Label         Essential silent films                                         
   Author        bbo8                                                           
-  Description   A tour of cinema before sound.                                 
   Works         42                                                             
+  Url           https://www.senscritique.com/liste/essential_silent_films/12345
+  Description   A tour of cinema before sound.                                 
   Official      false                                                          
   Ordered       true                                                           
   Created       2020-01-01T00:00:00+00:00                                      
   Last updated  2020-06-15T00:00:00+00:00                                      
-  Url           https://www.senscritique.com/liste/essential_silent_films/12345
   
   '''
 # ---

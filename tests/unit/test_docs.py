@@ -27,6 +27,17 @@ def _parameters() -> Iterator[tuple[str, Any]]:
     yield from walk("sc", get_command(app))
 
 
+def _leaf_commands() -> Iterator[str]:
+    def walk(path: str, command: Any) -> Iterator[str]:
+        if hasattr(command, "commands"):
+            for name, child in command.commands.items():
+                yield from walk(f"{path} {name}", child)
+        else:
+            yield path
+
+    yield from walk("sc", get_command(app))
+
+
 def test_the_committed_reference_matches_the_cli() -> None:
     assert REFERENCE.read_text(encoding="utf-8") == render_reference(), (
         "docs/COMMANDS.md is stale: run 'make docs'"
@@ -46,6 +57,6 @@ def test_every_option_and_argument_documents_itself() -> None:
 def test_every_command_documents_itself() -> None:
     reference = render_reference()
 
-    assert reference.count("### ") == 31
+    assert reference.count("### ") == sum(1 for _ in _leaf_commands())
     assert "sc search works <query>" in reference
     assert "sc discover [universe]" in reference

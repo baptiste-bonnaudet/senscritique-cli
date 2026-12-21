@@ -21,7 +21,7 @@ from ..options import (
     VerboseOpt,
     start,
 )
-from ..render import WORK_COLUMNS, OutputFormat, col, emit_records
+from ..render import LIST_COLUMNS, WORK_COLUMNS, OutputFormat, col, emit_records
 
 app = typer.Typer(
     help=(
@@ -40,13 +40,7 @@ USER_COLUMNS = (
     col("Url", "url"),
 )
 
-LIST_COLUMNS = (
-    col("Id", "id"),
-    col("Title", "title"),
-    col("Author", "author_username"),
-    col("Works", "product_count"),
-    col("Likes", "like_count"),
-)
+LIST_HIT_COLUMNS = (*LIST_COLUMNS, col("Likes", "like_count"))
 
 POLL_COLUMNS = (
     col("Id", "id"),
@@ -170,7 +164,7 @@ def lists(
     start(fmt, verbose, log_json)
     with build_client() as sc:
         results = sc.search_lists(query, limit=limit, offset=offset, strict=strict)
-    emit_records(results, LIST_COLUMNS, fmt=fmt, output=output)
+    emit_records(results, LIST_HIT_COLUMNS, fmt=fmt, output=output)
 
 
 @app.command()

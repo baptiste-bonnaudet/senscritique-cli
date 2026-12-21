@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Final
 
 import typer
 
@@ -19,6 +19,7 @@ from ..options import (
     start,
 )
 from ..render import (
+    LIST_COLUMNS,
     WORK_COLUMNS,
     Columns,
     OutputFormat,
@@ -35,16 +36,13 @@ app = typer.Typer(
 
 LIST_ID_HELP = "List id or URL."
 
-LIST_COLUMNS: Columns = (
-    col("Label", "label"),
-    col("Author", "author_username"),
+LIST_DETAIL_COLUMNS: Final[Columns] = (
+    *LIST_COLUMNS,
     col("Description", "description"),
-    col("Works", "product_count"),
     col("Official", "is_official"),
     col("Ordered", "is_ordered"),
     col("Created", "date_created"),
     col("Last updated", "date_last_update"),
-    col("Url", "url"),
 )
 
 #: A ``ListItem`` nests its work rather than being one, hence ``nested``.
@@ -67,7 +65,7 @@ def show(
     start(fmt, verbose, log_json)
     with build_client() as sc:
         summary = sc.list_details(list_id)
-    emit_record(summary, LIST_COLUMNS, fmt=fmt, output=output)
+    emit_record(summary, LIST_DETAIL_COLUMNS, fmt=fmt, output=output)
 
 
 @app.command()
