@@ -190,15 +190,15 @@ def _console(stream: IO[str]) -> Console:
     return Console(file=stream, highlight=False, soft_wrap=False)
 
 
-# Remote text is user-authored, so terminal control codes are never passed on.
-_CONTROL: Final = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+# Remote text is user-authored, so terminal control codes and bidi overrides
+# (which can visually reorder a line) are never passed on.
+_CONTROL_CHARS: Final = r"\x00-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069"
+_CONTROL: Final = re.compile(f"[{_CONTROL_CHARS}]")
+_CONTROL_BUT_NEWLINE: Final = re.compile(f"(?!\\n)[{_CONTROL_CHARS}]")
 
 
 def _plain(value: str) -> str:
     return _CONTROL.sub(" ", value)
-
-
-_CONTROL_BUT_NEWLINE: Final = re.compile(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]")
 
 
 def _cell(value: object, *, keep_newlines: bool = False) -> Text:
