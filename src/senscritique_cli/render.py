@@ -92,6 +92,22 @@ WORK_COLUMNS: Final[Columns] = (
     col("Universe", lambda work: universe_label(work.universe)),
 )
 
+def _list_label(record: Any) -> object:
+    return getattr(record, "label", None) or getattr(record, "title", None)
+
+
+#: A list as summarised (``ListSummary``) or found (``ListSearchHit``, which
+#: calls its label ``title``).
+LIST_COLUMNS: Final[Columns] = (
+    col("Id", "id"),
+    col(
+        "Label", lambda lst: getattr(lst, "label", None) or getattr(lst, "title", None)
+    ),
+    col("Author", "author_username"),
+    col("Works", "product_count"),
+    col("Url", "url"),
+)
+
 
 def text(value: object) -> str:
     """A value as a table cell or a CSV field."""

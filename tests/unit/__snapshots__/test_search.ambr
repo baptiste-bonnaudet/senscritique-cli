@@ -1,8 +1,8 @@
 # serializer version: 1
 # name: test_lists_render_as_a_table
   '''
-  Id	Title	Author	Works	Likes
-  7	Best of 2024	bbo8	12	3
+  Id	Label	Author	Works	Url	Likes
+  7	Best of 2024	bbo8	12	https://senscritique.com/liste/7	3
   
   '''
 # ---

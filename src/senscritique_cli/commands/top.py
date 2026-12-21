@@ -21,6 +21,7 @@ from ..options import (
     start,
 )
 from ..render import (
+    LIST_COLUMNS,
     WORK_COLUMNS,
     Columns,
     OutputFormat,
@@ -44,10 +45,10 @@ class TopSubtype(StrEnum):
     TOP_100_OF_TOP_10 = "top-100-of-top-10"
 
     def to_library(self) -> str:
-        return _TO_LIBRARY[self]
+        return _SUBTYPE_TO_LIBRARY[self]
 
 
-_TO_LIBRARY: Final[dict[TopSubtype, str]] = {
+_SUBTYPE_TO_LIBRARY: Final[dict[TopSubtype, str]] = {
     TopSubtype.TOP_111: "TOP_111",
     TopSubtype.TOP_111_ANIME: "TOP_111_ANIME",
     TopSubtype.TOP_100_OF_TOP_10: "TOP_100_OUT_OF_TOP_10",
@@ -55,14 +56,6 @@ _TO_LIBRARY: Final[dict[TopSubtype, str]] = {
 
 #: A ``TopChartEntry`` nests its work rather than being one, hence ``nested``.
 CHART_COLUMNS: Columns = (col("#", "position"), *nested(WORK_COLUMNS, "work"))
-
-LIST_COLUMNS: Columns = (
-    col("Label", "label"),
-    col("Author", "author_username"),
-    col("Description", "description"),
-    col("Works", "product_count"),
-    col("Url", "url"),
-)
 
 
 @app.command()
