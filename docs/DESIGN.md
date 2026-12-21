@@ -129,6 +129,10 @@ Each format has a defined shape:
   a separator. Deeply nested collections such as cast are omitted, which `--help`
   states.
 
+Only table output strips terminal control and bidi characters from remote text.
+json, ndjson and csv carry the data byte for byte, since they are for programs,
+so piping them raw to a terminal is the caller's choice.
+
 ## Pagination and long runs
 
 Paginated commands return about 20 items by default. `--limit N` takes more,
