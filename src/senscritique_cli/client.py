@@ -68,6 +68,12 @@ def resolve_universe(value: UniverseChoice | None) -> Universe:
     return resolved.to_library()
 
 
+def resolve_universe_optional(value: UniverseChoice | None) -> Universe | None:
+    """Flag, then environment, else None: for commands spanning every universe."""
+    resolved = value or default_universe()
+    return None if resolved is None else resolved.to_library()
+
+
 def default_user() -> str | None:
     """The username from ``SENSCRITIQUE_USER``, when set."""
     return os.getenv(ENV_USER) or None

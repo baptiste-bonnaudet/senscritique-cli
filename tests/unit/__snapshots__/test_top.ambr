@@ -55,21 +55,23 @@
 # ---
 # name: test_ten_renders_as_a_field_value_table
   '''
+  Id	999
   Label	Top 100 of Top 10s
   Author	bbo8-dev
-  Description	The aggregated ranking of every user's Top 10.
   Works	100
   Url	https://www.senscritique.com/liste/top_100_of_top_10/999
+  Description	The aggregated ranking of every user's Top 10.
   
   '''
 # ---
 # name: test_ten_renders_with_rich_on_a_terminal
   '''
+  Id           999                                                     
   Label        Top 100 of Top 10s                                      
   Author       bbo8-dev                                                
-  Description  The aggregated ranking of every user's Top 10.          
   Works        100                                                     
   Url          https://www.senscritique.com/liste/top_100_of_top_10/999
+  Description  The aggregated ranking of every user's Top 10.          
   
   '''
 # ---

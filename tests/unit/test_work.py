@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime
 from collections.abc import Callable
 
+import pytest
 from senscritique import Review, ShoutSummary, Universe, WorkDetails
 from senscritique.errors import ParseError
 from syrupy.assertion import SnapshotAssertion
@@ -402,3 +403,29 @@ def test_detail_on_a_tty_keeps_paragraphs_but_drops_escapes(
     assert "\x1b[2J" not in result.stdout
     lines = result.stdout.splitlines()
     assert any("First." in line and "Second." not in line for line in lines)
+    assert any("Second." in line for line in lines)
+
+
+BIDI = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+
+
+@pytest.mark.parametrize("tty_mode", [True, False])
+def test_remote_text_cannot_inject_bidi_controls(
+    tty_mode: bool,
+    request: pytest.FixtureRequest,
+    invoke: Callable[..., Result],
+    fake: FakeSensCritique,
+) -> None:
+    if tty_mode:
+        request.getfixturevalue("tty")
+    fake.returns["work_reviews"] = [review(title=f"evil{BIDI}txt.exe")]
+    fake.returns["work_details"] = work_details(synopsis=f"First.\n{BIDI}Second.")
+
+    reviews = invoke("work", "reviews", "451178", "-f", "table")
+    details = invoke("work", "details", "451178")
+
+    for result in (reviews, details):
+        assert result.exit_code == 0
+        assert not set(BIDI) & set(result.stdout)
+    assert "evil" in reviews.stdout
+    assert "Second." in details.stdout

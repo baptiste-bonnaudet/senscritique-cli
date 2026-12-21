@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 import logging
+import subprocess
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-import typer
 from senscritique import Universe, WorkSummary
 from senscritique.errors import (
     GraphQLError,
@@ -17,12 +18,11 @@ from senscritique.errors import (
     TransportError,
     UserNotFoundError,
 )
-from typer.testing import CliRunner, Result
+from typer.testing import Result
 
 from senscritique_cli import client, errors, logger, render
 from senscritique_cli.client import UniverseChoice
 from senscritique_cli.errors import CliError, ExitCode
-from senscritique_cli.groups import RootGroup
 from senscritique_cli.options import DEFAULT_LIMIT, collect
 from tests.unit.conftest import FakeSensCritique
 
@@ -214,18 +214,12 @@ def test_unknown_command_is_a_usage_error(invoke: Callable[..., Result]) -> None
     assert invoke("nonsense").exit_code == ExitCode.USAGE
 
 
-def test_library_failures_reach_the_shell_as_exit_codes(runner: CliRunner) -> None:
-    failing = typer.Typer(cls=RootGroup)
+def test_library_failures_reach_the_shell_as_exit_codes(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["search"] = TransportError("boom", status_code=502)
 
-    @failing.callback()
-    def root() -> None:
-        """A group, so the RootGroup class is the one Click uses."""
-
-    @failing.command()
-    def boom() -> None:
-        raise TransportError("boom", status_code=502)
-
-    result = runner.invoke(failing, ["boom"])
+    result = invoke("search", "dune")
 
     assert result.exit_code == ExitCode.TRANSPORT
     assert "senscritique: SensCritique request failed (HTTP 502)." in result.stderr
@@ -240,6 +234,21 @@ def test_a_closed_pipe_exits_cleanly(
 
     assert result.exit_code == ExitCode.OK
     assert result.stderr == ""
+
+
+def test_silencing_stdout_points_its_descriptor_at_devnull(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    script = (
+        "import sys\n"
+        "from senscritique_cli.groups import _silence_stdout\n"
+        "_silence_stdout()\n"
+        "print('after')\n"
+    )
+
+    with out.open("w") as handle:
+        subprocess.run([sys.executable, "-c", script], stdout=handle, check=True)
+
+    assert out.read_text() == ""
 
 
 def test_an_interrupt_says_so_and_exits_130(
@@ -297,6 +306,15 @@ def test_universe_falls_back_to_the_environment(
 
 def test_missing_universe_falls_back_to_movie() -> None:
     assert client.resolve_universe(None) is Universe.MOVIE
+
+
+def test_an_optional_universe_spans_every_universe_when_unset(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert client.resolve_universe_optional(None) is None
+    assert client.resolve_universe_optional(UniverseChoice.BOOK) is Universe.BOOK
+    monkeypatch.setenv(client.ENV_UNIVERSE, "tv-show")
+    assert client.resolve_universe_optional(None) is Universe.TV_SHOW
 
 
 def test_an_unusable_environment_universe_is_a_usage_error(

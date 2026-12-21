@@ -90,7 +90,7 @@ Three placements are worth explaining:
 
 The command is `senscritique`, with `sc` installed as a second console script for
 interactive use. The distribution is `senscritique-cli` and the import package is
-`senscritique_cli`, matching the library's `senscritique` import name.
+`senscritique_cli`: the library's import name with a `_cli` suffix.
 
 The CLI says **person** where the library says `contact`. The library's name is
 faithful to the GraphQL API and stays internal; the user-facing layer gets the
@@ -128,6 +128,10 @@ Each format has a defined shape:
 - **csv** flattens with dotted keys (`stats.rating`) and joins simple lists with
   a separator. Deeply nested collections such as cast are omitted, which `--help`
   states.
+
+Only table output strips terminal control and bidi characters from remote text.
+json, ndjson and csv carry the data byte for byte, since they are for programs,
+so piping them raw to a terminal is the caller's choice.
 
 ## Pagination and long runs
 
@@ -188,6 +192,12 @@ fight over stderr.
   flags override them.
 - **UI in English**, while the data stays exactly as SensCritique returns it. No
   translation and no timezone conversion of the library's Paris calendar dates.
+- **Shared flags are repeated per command.** Typer reads options from each
+  function's signature, so a decorator adding `--format`, `--output`,
+  `--verbose`, `--log-json` and `--strict` would have to rewrite every
+  `__signature__`, and a root callback would move them before the subcommand
+  (`sc -f json search dune`). The `Annotated` aliases in `options.py` keep each
+  repetition to one line.
 
 ## Testing
 

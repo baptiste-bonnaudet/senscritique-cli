@@ -1,9 +1,11 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/astral-sh/uv:0.14 AS uv
+# ghcr.io/astral-sh/uv:0.14
+FROM ghcr.io/astral-sh/uv:0.14@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # ---- builder ----------------------------------------------------------------
-FROM python:3.13-slim AS builder
+# python:3.13-slim
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 AS builder
 
 COPY --from=uv /uv /uvx /bin/
 
@@ -31,7 +33,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev
 
 # ---- runtime ----------------------------------------------------------------
-FROM python:3.13-slim AS runtime
+# python:3.13-slim
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 AS runtime
 
 RUN useradd --create-home --uid 1001 app
 

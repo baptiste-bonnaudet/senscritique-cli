@@ -257,9 +257,8 @@ library's arrangement.
 
 `make release version=X.Y.Z` bumps `pyproject.toml`, refreshes `uv.lock`,
 commits, tags and pushes; the tag runs the release workflow, which attaches the
-built wheel and sdist to a GitHub release. Nothing is published to PyPI: the
-`senscritique` name there belongs to an unrelated project, so a PyPI install would
-pull the wrong library.
+built wheel and sdist to a GitHub release. Nothing is published to PyPI (see
+[Install](#install)).
 
 ## Licence
 
