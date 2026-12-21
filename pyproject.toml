@@ -20,15 +20,15 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/"
-Repository = "https://github.com/"
+Homepage = "https://github.com/baptiste-bonnaudet/senscritique-cli"
+Repository = "https://github.com/baptiste-bonnaudet/senscritique-cli"
 
 [project.scripts]
 senscritique = "senscritique_cli.app:main"
 sc = "senscritique_cli.app:main"
 
 [tool.uv.sources]
-senscritique = { path = "../senscritique-python-library", editable = true }
+senscritique = { git = "https://github.com/baptiste-bonnaudet/senscritique-python-library", rev = "4689534e1d9715d37abc8c90c050c6e85c00751b" }
 
 [build-system]
 requires = ["hatchling"]

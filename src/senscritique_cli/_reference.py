@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import sys
 from collections.abc import Iterator
-from typing import Any, Final
+from enum import Enum
+from pathlib import Path
+from typing import Any, Final, get_args
 
 from typer.main import get_command
 
@@ -40,25 +42,22 @@ def _is_group(command: Any) -> bool:
     return hasattr(command, "commands")
 
 
-#: Click's internal type names, in words a reader of the docs recognises.
-_TYPE_NAMES: Final = {
-    "int range": "integer",
-    "int": "integer",
-    "integer": "integer",
-    "str": "text",
-    "text": "text",
-    "boolean": "flag",
-    "file": "path",
-    "path": "path",
-}
-
-
 def _type_label(param: Any) -> str:
-    choices = getattr(param.type, "choices", None)
-    if choices:
-        return "|".join(str(choice) for choice in choices)
-    name = str(getattr(param.type, "name", "text"))
-    return _TYPE_NAMES.get(name, name)
+    annotation = param.type_descriptor.annotation
+    for arg in get_args(annotation):
+        annotation = arg
+    if isinstance(annotation, type) and issubclass(annotation, Enum):
+        return "|".join(str(member.value) for member in annotation)
+    return _TYPE_NAMES.get(annotation, getattr(annotation, "__name__", "text"))
+
+
+#: Python types, in words a reader of the docs recognises.
+_TYPE_NAMES: Final[dict[object, str]] = {
+    int: "integer",
+    str: "text",
+    bool: "flag",
+    Path: "path",
+}
 
 
 def _default_label(param: Any) -> str:
