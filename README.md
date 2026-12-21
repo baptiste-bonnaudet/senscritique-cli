@@ -29,7 +29,7 @@ and the domain vocabulary in [CONTEXT.md](CONTEXT.md).
 Requires Python 3.13 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
-uv tool install senscritique-cli
+uv tool install git+https://github.com/baptiste-bonnaudet/senscritique-cli
 ```
 
 Two console scripts are installed: `senscritique`, and `sc` for interactive use.
@@ -42,8 +42,9 @@ uv sync          # creates .venv and installs everything, including the library
 uv run sc --help
 ```
 
-Until the library is on PyPI, uv installs it from its GitHub repository at the
-commit pinned in `pyproject.toml`. Moving to a newer library means changing that
+Neither package is on PyPI (`senscritique` there is an unrelated project), so uv
+installs the library from its GitHub repository at the commit pinned in
+`pyproject.toml`. Moving to a newer library means changing that
 `rev` and running `uv lock`.
 
 Shell completion:
@@ -254,11 +255,10 @@ library's arrangement.
 ## Releasing
 
 `make release version=X.Y.Z` bumps `pyproject.toml`, refreshes `uv.lock`,
-commits, tags and pushes; the tag runs the release workflow, which publishes to
-PyPI via trusted publishing.
-
-The library must be published to PyPI before the CLI can be released, though not
-before it can be built.
+commits, tags and pushes; the tag runs the release workflow, which attaches the
+built wheel and sdist to a GitHub release. Nothing is published to PyPI: the
+`senscritique` name there belongs to an unrelated project, so a PyPI install would
+pull the wrong library.
 
 ## Licence
 

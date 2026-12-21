@@ -90,8 +90,7 @@ Three placements are worth explaining:
 
 The command is `senscritique`, with `sc` installed as a second console script for
 interactive use. The distribution is `senscritique-cli` and the import package is
-`senscritique_cli`, since the library already owns the plain `senscritique` name
-on PyPI.
+`senscritique_cli`, matching the library's `senscritique` import name.
 
 The CLI says **person** where the library says `contact`. The library's name is
 faithful to the GraphQL API and stays internal; the user-facing layer gets the
@@ -203,15 +202,15 @@ stays out of default CI, mirroring the library's arrangement.
 
 ## Relationship to the library
 
-The CLI depends on `senscritique>=0.1`. Until the library is on PyPI,
-`[tool.uv.sources]` points uv at its GitHub repository, pinned to one commit, so
-a fresh clone and CI resolve the same library. Picking up library changes means
-bumping that `rev`.
+The CLI depends on `senscritique>=0.1`, and `[tool.uv.sources]` points uv at the
+library's GitHub repository, pinned to one commit, so a fresh clone and CI
+resolve the same library. Picking up library changes means bumping that `rev`.
 
-This means **the library must be published to PyPI before the CLI can be
-released**, though not before it can be built: a published wheel carries only
-the `senscritique>=0.1` requirement, never the git source.
+**Neither package is published to PyPI.** The `senscritique` name there belongs
+to an unrelated project, and a published wheel carries only the
+`senscritique>=0.1` requirement, never the git source, so a PyPI install would
+pull the wrong library. Releases go to GitHub and installs use `git+https`.
 
-The CLI does not work around library gaps. Missing universes, unmapped fields and
-auth-gated operations are the library's to fix, and the CLI simply exposes what
-exists.
+The CLI does not work around library gaps: missing universes and unmapped fields
+are the library's to fix. Authenticated operations exist in the library and are
+deferred CLI work (see [ROADMAP.md](../ROADMAP.md)).

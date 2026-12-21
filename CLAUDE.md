@@ -40,5 +40,6 @@ Run `make check` before committing.
 
 `make release version=X.Y.Z` bumps `pyproject.toml`, refreshes `uv.lock`,
 commits, tags, and pushes. The tag push runs
-`.github/workflows/release.yml`, which builds the package and publishes it to
-PyPI via trusted publishing.
+`.github/workflows/release.yml`, which builds the package and attaches it to a
+GitHub release. Never publish to PyPI: `senscritique` there is an unrelated
+project.
