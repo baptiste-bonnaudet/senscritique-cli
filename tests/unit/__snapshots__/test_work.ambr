@@ -1,0 +1,155 @@
+# serializer version: 1
+# name: test_details_json_is_the_model_dumped_faithfully
+  '''
+  {
+    "id": 451178,
+    "title": "L'Aurore",
+    "original_title": "Sunrise",
+    "year": 1927,
+    "url": "https://www.senscritique.com/film/l_aurore/451178",
+    "universe": "movie",
+    "rating": 8.1,
+    "rating_count": 12345,
+    "synopsis": "A farmer falls under the spell of a woman from the city.",
+    "duration_seconds": 7560,
+    "release_date": "1927-09-23",
+    "genres": [
+      "Drame",
+      "Muet"
+    ],
+    "creators": [
+      "F.W. Murnau"
+    ],
+    "picture_url": null,
+    "alternative_titles": [],
+    "screenwriters": [],
+    "producers": [],
+    "directed_by": [],
+    "written_by": [],
+    "produced_by": [],
+    "cast": [],
+    "stats": null,
+    "rating_histogram": null,
+    "similar": [],
+    "providers": [],
+    "vod_offers": [],
+    "number_of_seasons": null,
+    "seasons": [],
+    "franchises": [],
+    "backdrop_url": null,
+    "screenshot_url": null
+  }
+  
+  '''
+# ---
+# name: test_details_render_as_a_table
+  '''
+  Title	L'Aurore
+  Original title	Sunrise
+  Year	1927
+  Universe	movie
+  Rating	8.1
+  Rating count	12345
+  Duration	2 h 06
+  Release date	1927-09-23
+  Genres	Drame, Muet
+  Creators	F.W. Murnau
+  Synopsis	A farmer falls under the spell of a woman from the city.
+  Seasons	
+  Url	https://www.senscritique.com/film/l_aurore/451178
+  
+  '''
+# ---
+# name: test_details_render_with_rich_on_a_tty
+  '''
+  Title           L'Aurore                                                
+  Original title  Sunrise                                                 
+  Year            1927                                                    
+  Universe        movie                                                   
+  Rating          8.1                                                     
+  Rating count    12345                                                   
+  Duration        2 h 06                                                  
+  Release date    1927-09-23                                              
+  Genres          Drame, Muet                                             
+  Creators        F.W. Murnau                                             
+  Synopsis        A farmer falls under the spell of a woman from the city.
+  Seasons                                                                 
+  Url             https://www.senscritique.com/film/l_aurore/451178       
+  
+  '''
+# ---
+# name: test_review_json_is_the_model_dumped_faithfully
+  '''
+  {
+    "id": 1,
+    "url": "https://www.senscritique.com/film/l_aurore/critique/1",
+    "title": "Un chef-d'oeuvre muet",
+    "body_html": "<p><strong>Formidable</strong>, vraiment.</p>",
+    "body_raw": "**Formidable**, vraiment.",
+    "rating": 9,
+    "author_username": "bbo8",
+    "date_created": "2020-01-01T12:00:00"
+  }
+  
+  '''
+# ---
+# name: test_review_renders_as_a_table
+  '''
+  Id	1
+  Title	Un chef-d'oeuvre muet
+  Author	bbo8
+  Rating	9
+  Date	2020-01-01T12:00:00
+  Url	https://www.senscritique.com/film/l_aurore/critique/1
+  Body	**Formidable**, vraiment.
+  
+  '''
+# ---
+# name: test_reviews_json_is_the_model_dumped_faithfully
+  '''
+  [
+    {
+      "id": 1,
+      "url": "https://www.senscritique.com/film/l_aurore/critique/1",
+      "title": "Un chef-d'oeuvre muet",
+      "body_html": "<p><strong>Formidable</strong>, vraiment.</p>",
+      "body_raw": "**Formidable**, vraiment.",
+      "rating": 9,
+      "author_username": "bbo8",
+      "date_created": "2020-01-01T12:00:00"
+    }
+  ]
+  
+  '''
+# ---
+# name: test_reviews_render_as_a_table
+  '''
+  Id	Title	Author	Rating	Date	Url
+  1	Un chef-d'oeuvre muet	bbo8	9	2020-01-01T12:00:00	https://www.senscritique.com/film/l_aurore/critique/1
+  2	Autre avis	bbo8	9	2020-01-01T12:00:00	https://www.senscritique.com/film/l_aurore/critique/1
+  
+  '''
+# ---
+# name: test_reviews_render_with_rich_on_a_tty
+  '''
+  ┃ Title             ┃ A… ┃ R… ┃ Date            ┃ Url                                               
+  ╇━━━━━━━━━━━━━━━━━━━╇━━━━╇━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  │ Un chef-d'oeuvre… │ b… │ 9  │ 2020-01-01T12:… │ https://www.senscritique.com/film/l_aurore/critiq…
+  
+  '''
+# ---
+# name: test_shouts_csv_flattens_the_listing
+  '''
+  id,body,rating,like_count,url,author_username,date_created
+  1,Trop bien.,8,3,https://www.senscritique.com/film/l_aurore/shout/1,bbo8,2020-01-01T12:00:00
+  
+  '''
+# ---
+# name: test_shouts_render_as_a_table
+  '''
+  Id	Author	Rating	Likes	Date	Body	Url
+  1	bbo8	8	3	2020-01-01T12:00:00	Trop bien.	https://www.senscritique.com/film/l_aurore/shout/1
+  2	bbo8	8	3	2020-01-01T12:00:00	Bof.	https://www.senscritique.com/film/l_aurore/shout/1
+  
+  '''
+# ---

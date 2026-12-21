@@ -1,33 +1,38 @@
 [project]
 name = "senscritique_cli"
 version = "0.1.0"
-description = "Senscritique Cli for Python projects"
+description = "Terminal front-end to SensCritique: browse, search and export the catalogue"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 authors = [
-    { name = "baptiste.bonnaudet", email = "1401842+baptiste-bonnaudet@users.noreply.github.com" },
+    { name = "Baptiste Bonnaudet" },
 ]
-keywords = []
+keywords = ["senscritique", "cli", "movies", "tv", "books"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "google-cloud-logging>=3.11",
     "python-json-logger>=3.1",
+    "senscritique @ git+https://github.com/baptiste-bonnaudet/senscritique-python-library@4689534e1d9715d37abc8c90c050c6e85c00751b",
+    "typer>=0.29",
 ]
 
 [project.urls]
-Homepage = "https://github.com/"
-Repository = "https://github.com/"
+Homepage = "https://github.com/baptiste-bonnaudet/senscritique-cli"
+Repository = "https://github.com/baptiste-bonnaudet/senscritique-cli"
 
 [project.scripts]
-senscritique_cli = "senscritique_cli.__main__:main"
+senscritique = "senscritique_cli.app:main"
+sc = "senscritique_cli.app:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/senscritique_cli"]
@@ -39,6 +44,7 @@ dev = [
     "pytest-cov>=6.0",
     "requests-mock>=1.12",
     "ruff>=0.8",
+    "syrupy>=4.8",
 ]
 
 [tool.ruff]

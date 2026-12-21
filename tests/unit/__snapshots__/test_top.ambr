@@ -1,0 +1,75 @@
+# serializer version: 1
+# name: test_chart_csv_flattens_the_position_and_the_work
+  '''
+  position,work.id,work.title,work.original_title,work.year,work.url,work.rating,work.universe
+  1,451178,L'Aurore,Sunrise,1927,,8.1,movie
+  
+  '''
+# ---
+# name: test_chart_json_is_the_model_dumped_faithfully
+  list([
+    dict({
+      'position': 1,
+      'work': dict({
+        'id': 451178,
+        'original_title': 'Sunrise',
+        'rating': 8.1,
+        'title': "L'Aurore",
+        'universe': 'movie',
+        'url': None,
+        'year': 1927,
+      }),
+    }),
+  ])
+# ---
+# name: test_chart_renders_as_a_table
+  '''
+  #	Id	Title	Original title	Year	Rating	Universe
+  1	451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_chart_renders_with_rich_on_a_terminal
+  '''
+  # ┃ Id     ┃ Title    ┃ Original title ┃ Year ┃ Rating ┃ Universe
+  ━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━
+  1 │ 451178 │ L'Aurore │ Sunrise        │ 1927 │ 8.1    │ movie   
+  
+  '''
+# ---
+# name: test_ten_json_is_the_model_dumped_faithfully
+  dict({
+    'author_username': 'bbo8-dev',
+    'date_created': None,
+    'date_last_update': None,
+    'description': "The aggregated ranking of every user's Top 10.",
+    'id': 999,
+    'is_official': True,
+    'is_ordered': True,
+    'is_private': False,
+    'label': 'Top 100 of Top 10s',
+    'product_count': 100,
+    'universe_id': 1,
+    'url': 'https://www.senscritique.com/liste/top_100_of_top_10/999',
+  })
+# ---
+# name: test_ten_renders_as_a_field_value_table
+  '''
+  Label	Top 100 of Top 10s
+  Author	bbo8-dev
+  Description	The aggregated ranking of every user's Top 10.
+  Works	100
+  Url	https://www.senscritique.com/liste/top_100_of_top_10/999
+  
+  '''
+# ---
+# name: test_ten_renders_with_rich_on_a_terminal
+  '''
+  Label        Top 100 of Top 10s                                      
+  Author       bbo8-dev                                                
+  Description  The aggregated ranking of every user's Top 10.          
+  Works        100                                                     
+  Url          https://www.senscritique.com/liste/top_100_of_top_10/999
+  
+  '''
+# ---

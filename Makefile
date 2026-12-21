@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install sync lint format typecheck test check run clean
+.PHONY: help install sync lint format typecheck test check docs run clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -24,8 +24,11 @@ test: ## Run the unit test suite
 
 check: lint typecheck test ## Run lint, type checks and tests
 
+docs: ## Regenerate the command reference from the CLI
+	uv run python -m senscritique_cli._reference > docs/COMMANDS.md
+
 run: ## Run the application
-	uv run python -m senscritique_cli
+	uv run sc --help
 
 .PHONY: docker
 docker: ## Build the Docker image

@@ -1,0 +1,81 @@
+# serializer version: 1
+# name: test_show_json_is_the_model_dumped_faithfully
+  '''
+  {
+    "id": 976,
+    "name": "David Lynch",
+    "url": "https://www.senscritique.com/contact/David_Lynch/976",
+    "picture_url": null,
+    "backdrop_url": null,
+    "short_bio": "Réalisateur et artiste américain.",
+    "professions": [
+      "directors",
+      "actors"
+    ],
+    "nationalities": [
+      "Américaine"
+    ],
+    "countries": [],
+    "date_of_birth": "1946-01-20",
+    "date_of_death": "2025-01-15",
+    "place_of_birth": "Missoula, Montana",
+    "place_of_death": "Los Angeles, Californie",
+    "like_count": 42,
+    "product_count": 60,
+    "product_counts": {
+      "movie": 45,
+      "tvShow": 15
+    },
+    "best_products": []
+  }
+  
+  '''
+# ---
+# name: test_show_renders_as_a_field_value_table
+  '''
+  Name	David Lynch
+  Professions	directors, actors
+  Nationalities	Américaine
+  Born	1946-01-20
+  Born in	Missoula, Montana
+  Died	2025-01-15
+  Died in	Los Angeles, Californie
+  Works	60
+  By universe	movie: 45, tv-show: 15
+  Likes	42
+  Bio	Réalisateur et artiste américain.
+  Url	https://www.senscritique.com/contact/David_Lynch/976
+  
+  '''
+# ---
+# name: test_show_renders_with_rich_on_a_terminal
+  '''
+  Name           David Lynch                                         
+  Professions    directors, actors                                   
+  Nationalities  Américaine                                          
+  Born           1946-01-20                                          
+  Born in        Missoula, Montana                                   
+  Died           2025-01-15                                          
+  Died in        Los Angeles, Californie                             
+  Works          60                                                  
+  By universe    movie: 45, tv-show: 15                              
+  Likes          42                                                  
+  Bio            Réalisateur et artiste américain.                   
+  Url            https://www.senscritique.com/contact/David_Lynch/976
+  
+  '''
+# ---
+# name: test_works_csv_flattens_the_work
+  '''
+  id,title,original_title,year,url,rating,universe
+  451178,L'Aurore,Sunrise,1927,,8.1,movie
+  
+  '''
+# ---
+# name: test_works_renders_the_shared_work_columns
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---

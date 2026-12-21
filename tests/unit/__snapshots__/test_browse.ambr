@@ -1,0 +1,88 @@
+# serializer version: 1
+# name: test_day_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_franchise_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_genre_csv_output
+  '''
+  id,title,original_title,year,url,rating,universe
+  451178,L'Aurore,Sunrise,1927,,8.1,movie
+  
+  '''
+# ---
+# name: test_genre_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_genre_renders_with_rich_on_a_terminal
+  '''
+  Id     ┃ Title    ┃ Original title ┃ Year ┃ Rating ┃ Universe
+  ━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━
+  451178 │ L'Aurore │ Sunrise        │ 1927 │ 8.1    │ movie   
+  
+  '''
+# ---
+# name: test_genres_json_is_the_model_dumped_faithfully
+  list([
+    dict({
+      'id': 2,
+      'label': 'Drama',
+    }),
+  ])
+# ---
+# name: test_genres_render_as_a_table
+  '''
+  Id	Label
+  2	Drama
+  
+  '''
+# ---
+# name: test_month_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_providers_json_is_the_model_dumped_faithfully
+  list([
+    dict({
+      'id': 8,
+      'name': 'Netflix',
+    }),
+  ])
+# ---
+# name: test_providers_render_as_a_table
+  '''
+  Id	Name
+  8	Netflix
+  
+  '''
+# ---
+# name: test_release_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---
+# name: test_streaming_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  451178	L'Aurore	Sunrise	1927	8.1	movie
+  
+  '''
+# ---

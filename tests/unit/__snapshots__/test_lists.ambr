@@ -1,0 +1,59 @@
+# serializer version: 1
+# name: test_items_csv_flattens_the_work_and_the_annotation
+  '''
+  work.id,work.title,work.original_title,work.year,work.url,work.rating,work.universe,position,annotation
+  451178,L'Aurore,Sunrise,1927,,8.1,movie,1,The film that started it all.
+  
+  '''
+# ---
+# name: test_items_render_as_a_table
+  '''
+  #	Id	Title	Original title	Year	Rating	Universe	Annotation
+  1	451178	L'Aurore	Sunrise	1927	8.1	movie	The film that started it all.
+  
+  '''
+# ---
+# name: test_show_json_is_the_model_dumped_faithfully
+  dict({
+    'author_username': 'bbo8',
+    'date_created': '2020-01-01T00:00:00Z',
+    'date_last_update': '2020-06-15T00:00:00Z',
+    'description': 'A tour of cinema before sound.',
+    'id': 12345,
+    'is_official': False,
+    'is_ordered': True,
+    'is_private': False,
+    'label': 'Essential silent films',
+    'product_count': 42,
+    'universe_id': 1,
+    'url': 'https://www.senscritique.com/liste/essential_silent_films/12345',
+  })
+# ---
+# name: test_show_renders_as_a_field_value_table
+  '''
+  Label	Essential silent films
+  Author	bbo8
+  Description	A tour of cinema before sound.
+  Works	42
+  Official	false
+  Ordered	true
+  Created	2020-01-01T00:00:00+00:00
+  Last updated	2020-06-15T00:00:00+00:00
+  Url	https://www.senscritique.com/liste/essential_silent_films/12345
+  
+  '''
+# ---
+# name: test_show_renders_with_rich_on_a_terminal
+  '''
+  Label         Essential silent films                                         
+  Author        bbo8                                                           
+  Description   A tour of cinema before sound.                                 
+  Works         42                                                             
+  Official      false                                                          
+  Ordered       true                                                           
+  Created       2020-01-01T00:00:00+00:00                                      
+  Last updated  2020-06-15T00:00:00+00:00                                      
+  Url           https://www.senscritique.com/liste/essential_silent_films/12345
+  
+  '''
+# ---
