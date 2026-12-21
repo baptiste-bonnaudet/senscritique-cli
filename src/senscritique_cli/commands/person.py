@@ -59,11 +59,7 @@ PERSON_COLUMNS = (
 
 
 def _resolve_optional_universe(universe: UniverseChoice | None) -> Universe | None:
-    """The universe to filter to, or ``None`` to keep every universe.
-
-    A person's credits legitimately span universes, so unlike most commands
-    this one never errors when no universe is given; it just does not narrow.
-    """
+    """A person's credits span universes, so no universe means no filter."""
     resolved = universe or default_universe()
     return resolved.to_library() if resolved is not None else None
 

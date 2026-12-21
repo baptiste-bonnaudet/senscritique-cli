@@ -1,13 +1,4 @@
-"""The flags every command shares, and the stderr progress helper.
-
-Commands declare the shared flags by annotating their parameters with the
-aliases below, then call :func:`start` first thing so that logging and error
-rendering match what the user asked for.
-
-stdout carries data and nothing else: notices, progress and errors all go to
-stderr, and the progress bar only appears when stderr is a terminal and logs
-are off, so the two never fight over it.
-"""
+"""The flags every command shares; stdout carries data only, the rest goes to stderr."""
 
 from __future__ import annotations
 
@@ -139,12 +130,7 @@ def collect[T](
     all_: bool = False,
     label: str = "items",
 ) -> list[T]:
-    """Materialise a paginated listing, with progress on stderr.
-
-    ``--all`` is its own confirmation: it prints what it is about to do and
-    then walks the whole listing. Otherwise at most ``--limit`` items are
-    pulled, so an interactive command never triggers a long rate-limited run.
-    """
+    """Materialise a listing; only ``--all`` passes ``--limit`` (rate limits)."""
     ceiling = None if all_ else (limit or DEFAULT_LIMIT)
     if all_:
         note(

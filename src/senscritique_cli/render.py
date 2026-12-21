@@ -1,19 +1,4 @@
-"""The four output formats.
-
-``table`` is the default and the only one whose *rendering* adapts to context:
-a Rich table when stdout is a terminal, plain tab-separated columns otherwise.
-The data never changes shape based on invisible context, so a command written
-interactively behaves identically in a pipeline.
-
-``json``/``ndjson`` dump the Pydantic model faithfully: nesting intact,
-snake_case, nothing dropped or renamed. ``csv`` flattens that same dump with
-dotted keys (``stats.rating``), joins simple lists with ``|`` and omits deeply
-nested collections such as a work's cast.
-
-Each command group supplies its own curated column set: a sequence of
-:class:`Column`, built with :func:`col`, chosen for readability rather than
-completeness.
-"""
+"""The four output formats; only table adapts to a terminal."""
 
 from __future__ import annotations
 
@@ -65,10 +50,7 @@ Columns = Sequence[Column]
 
 
 def col(header: str, source: str | Callable[[Any], object]) -> Column:
-    """A column reading a dotted attribute path, or a callable of the record.
-
-    ``col("Title", "work.title")`` tolerates a ``None`` anywhere along the path.
-    """
+    """A column reading a dotted path, tolerating ``None`` along it, or a callable."""
     if callable(source):
         return Column(header, source)
 
@@ -86,13 +68,7 @@ def col(header: str, source: str | Callable[[Any], object]) -> Column:
 
 
 def nested(columns: Columns, path: str) -> tuple[Column, ...]:
-    """The same columns, read through a sub-object.
-
-    A listing that wraps a work rather than being one, such as a list item or
-    a top chart entry, reuses the curated set with
-    ``nested(WORK_COLUMNS, "work")`` instead of restating it, so the two never
-    drift apart.
-    """
+    """Reuse a column set through a sub-object, so wrapped works never drift from it."""
     reach = col("", path).get
 
     def rebind(column: Column) -> Column:

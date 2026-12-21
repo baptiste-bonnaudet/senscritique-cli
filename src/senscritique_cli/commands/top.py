@@ -37,12 +37,7 @@ app = typer.Typer(
 
 
 class TopSubtype(StrEnum):
-    """A top chart flavor, spelled the CLI's way rather than the API's.
-
-    The library takes the API's raw ``TopSubtype`` string and does not expose
-    an enum of its own, so the CLI keeps its own kebab-case spelling here and
-    translates it at the boundary.
-    """
+    """Kebab-case top chart names; the library takes raw API strings."""
 
     TOP_111 = "top-111"
     TOP_111_ANIME = "top-111-anime"

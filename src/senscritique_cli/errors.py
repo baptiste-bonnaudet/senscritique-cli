@@ -1,12 +1,4 @@
-"""The exit-code contract and how failures reach the user.
-
-Errors always print a short human sentence on stderr. Under ``--format json``
-the same failure is additionally emitted as a JSON object, so pipelines get a
-structured failure instead of prose.
-
-The codes are a documented contract (see ``docs/DESIGN.md``); do not reshuffle
-them casually.
-"""
+"""The exit-code contract in docs/DESIGN.md, and how failures reach stderr."""
 
 from __future__ import annotations
 

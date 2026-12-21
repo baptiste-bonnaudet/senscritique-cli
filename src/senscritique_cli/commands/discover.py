@@ -1,8 +1,4 @@
-"""The discovery roulette.
-
-Registered as a top-level command rather than under ``browse``, because it is
-the entry point people reach for most casually.
-"""
+"""The discovery roulette, top-level because people reach for it most casually."""
 
 from __future__ import annotations
 

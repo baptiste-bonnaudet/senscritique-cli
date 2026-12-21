@@ -107,12 +107,7 @@ AUTOCOMPLETE_COLUMNS = (
 
 
 def _resolve_optional_universe(universe: UniverseChoice | None) -> Universe | None:
-    """The universe to query, or ``None`` to search every universe.
-
-    Unlike :func:`resolve_universe`, no universe is not a usage error here:
-    ``search works`` and ``search suggest`` search across all universes by
-    default.
-    """
+    """Searches span every universe, so no universe means no filter."""
     resolved = universe or default_universe()
     return resolved.to_library() if resolved is not None else None
 

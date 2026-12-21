@@ -1,13 +1,4 @@
-"""Verbosity control over the library's structured logs.
-
-The library configures its own loggers with a JSON handler on **stdout**,
-which would corrupt piped data. Everything here re-points that output at
-stderr and gates it behind ``-v``/``-vv``/``--log-json``.
-
-Skipped items from lenient bulk reads are counted rather than printed, so an
-export reports "12 items skipped" once instead of scrolling warnings past the
-user.
-"""
+"""Keeps the library's logs, which it writes to stdout, off piped data."""
 
 from __future__ import annotations
 
@@ -26,11 +17,7 @@ _logs_enabled = False
 
 
 class SkipCounter(logging.Filter):
-    """Count the library's "skipping malformed ..." warnings.
-
-    Returns False when logs are off, so the warnings are swallowed and only
-    the final count reaches the user.
-    """
+    """Counts skipped-item warnings, swallowing them when logs are off."""
 
     def __init__(self, *, passthrough: bool) -> None:
         super().__init__()

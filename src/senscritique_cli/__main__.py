@@ -1,7 +1,4 @@
-"""Entry point for ``python -m senscritique_cli``.
-
-The installed console scripts are ``senscritique`` and ``sc``.
-"""
+"""Entry point for ``python -m senscritique_cli``."""
 
 from __future__ import annotations
 

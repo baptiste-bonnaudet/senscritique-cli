@@ -1,9 +1,4 @@
-"""Typer group classes.
-
-Two behaviours the plain group does not give us: mapping library failures onto
-the CLI's exit codes, and letting a group carry a bare positional argument
-alongside its subcommands.
-"""
+"""Typer group classes."""
 
 from __future__ import annotations
 
@@ -23,7 +18,7 @@ from .options import note, report_skips
 
 
 def _silence_stdout() -> None:
-    # Downstream closed the pipe (`| head`); stop the interpreter's final flush failing.
+    # Downstream closed the pipe (`| head`); keep the final flush from failing.
     try:
         fd = sys.stdout.fileno()
     except (AttributeError, OSError, ValueError):
@@ -32,11 +27,7 @@ def _silence_stdout() -> None:
 
 
 class RootGroup(TyperGroup):
-    """The top-level group: turns any failure into the documented exit code.
-
-    Doing this here rather than in ``main()`` keeps the contract inside the
-    Click machinery, so ``CliRunner`` sees the same exit codes a shell does.
-    """
+    """Maps failures onto exit codes inside Click, so ``CliRunner`` sees them."""
 
     def invoke(self, ctx: Context) -> Any:
         try:
@@ -56,11 +47,7 @@ class RootGroup(TyperGroup):
 
 
 class DefaultCommandGroup(TyperGroup):
-    """A group whose unknown first argument falls through to one command.
-
-    ``search dune`` has to coexist with ``search users dune``, and a group
-    otherwise reads ``dune`` as a subcommand name.
-    """
+    """Lets ``search dune`` coexist with ``search users dune``."""
 
     default_command: ClassVar[str] = ""
 

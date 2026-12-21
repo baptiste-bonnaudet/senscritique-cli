@@ -1,10 +1,4 @@
-"""The boundary with the ``senscritique`` library.
-
-The CLI owns no state (see ADR 0001): every default comes from a
-``SENSCRITIQUE_*`` environment variable and flags override it. This module also
-holds the universe spelling translation, since kebab-case is a CLI word and
-``tvShow`` is an API word.
-"""
+"""The boundary with the library; defaults come from the environment (ADR 0001)."""
 
 from __future__ import annotations
 
@@ -22,11 +16,7 @@ ENV_RATE_LIMIT: Final = "SENSCRITIQUE_RATE_LIMIT"
 
 
 class UniverseChoice(StrEnum):
-    """A universe as the CLI spells it, kebab-case rather than the API's camel.
-
-    Mirrors the library's :class:`~senscritique.Universe`; the four universes
-    the library does not map yet appear here automatically when it grows.
-    """
+    """A universe in the CLI's kebab-case; the API spells it camelCase."""
 
     MOVIE = "movie"
     TV_SHOW = "tv-show"
@@ -71,11 +61,7 @@ def default_universe() -> UniverseChoice | None:
 
 
 def resolve_universe(value: UniverseChoice | None) -> Universe:
-    """The universe to query: the flag, else the environment, else movie.
-
-    The library's own operations default to movie, and the CLI follows that
-    rather than making every ranking and listing command carry a flag.
-    """
+    """Flag, then environment, then movie, the library's own default."""
     resolved = value or default_universe()
     if resolved is None:
         return Universe.MOVIE

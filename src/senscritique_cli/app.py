@@ -1,9 +1,4 @@
-"""The command tree.
-
-Groups are domain nouns, one level deep, so the top-level help fits on a
-screen. Each group lives in its own module under ``commands/`` and is wired in
-here once; adding a command to a group never touches this file.
-"""
+"""The command tree: one group per domain noun, wired in once."""
 
 from __future__ import annotations
 
