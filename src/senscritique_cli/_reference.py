@@ -6,7 +6,7 @@ import sys
 from collections.abc import Iterator
 from enum import Enum
 from pathlib import Path
-from typing import Any, Final, get_args
+from typing import Any, Final, get_args, get_origin
 
 from typer.main import get_command
 
@@ -35,10 +35,19 @@ def _is_group(command: Any) -> bool:
     return hasattr(command, "commands")
 
 
+def _unwrap(annotation: Any) -> Any:
+    """``X | None`` and ``list[X]`` both document as ``X``."""
+    args = get_args(annotation)
+    if type(None) in args:
+        (annotation,) = (arg for arg in args if arg is not type(None))
+        args = get_args(annotation)
+    if get_origin(annotation) is list:
+        (annotation,) = args
+    return annotation
+
+
 def _type_label(param: Any) -> str:
-    annotation = param.type_descriptor.annotation
-    for arg in get_args(annotation):
-        annotation = arg
+    annotation = _unwrap(param.type_descriptor.annotation)
     if isinstance(annotation, type) and issubclass(annotation, Enum):
         return "|".join(str(member.value) for member in annotation)
     return _TYPE_NAMES.get(annotation, getattr(annotation, "__name__", "text"))
