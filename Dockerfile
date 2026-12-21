@@ -1,11 +1,16 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/astral-sh/uv:0.11 AS uv
+FROM ghcr.io/astral-sh/uv:0.14 AS uv
 
 # ---- builder ----------------------------------------------------------------
 FROM python:3.13-slim AS builder
 
 COPY --from=uv /uv /uvx /bin/
+
+# uv clones the senscritique library from GitHub, so the builder needs git.
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
