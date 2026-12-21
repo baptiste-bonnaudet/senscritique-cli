@@ -113,6 +113,17 @@ def test_works_render_as_a_table(
     }
 
 
+def test_works_label_universes_the_cli_cannot_choose(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["search"] = [work(universe=Universe.COMIC_BOOK)]
+
+    result = invoke("search", "works", "maus")
+
+    assert result.exit_code == 0
+    assert "comic-book" in result.stdout
+
+
 def test_bare_search_falls_through_to_works(
     invoke: Callable[..., Result], fake: FakeSensCritique
 ) -> None:

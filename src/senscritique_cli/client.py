@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from enum import StrEnum
 from typing import Final
 
@@ -25,10 +26,6 @@ class UniverseChoice(StrEnum):
     def to_library(self) -> Universe:
         return Universe(_TO_LIBRARY[self])
 
-    @classmethod
-    def from_library(cls, universe: Universe | str) -> UniverseChoice:
-        return cls(_FROM_LIBRARY.get(str(universe), str(universe)))
-
 
 _TO_LIBRARY: Final[dict[UniverseChoice, str]] = {
     UniverseChoice.MOVIE: Universe.MOVIE.value,
@@ -43,7 +40,10 @@ def universe_label(universe: Universe | str | None) -> str:
     """The CLI spelling of a universe, for display."""
     if universe is None:
         return ""
-    return UniverseChoice.from_library(universe).value
+    raw = str(universe.value if isinstance(universe, Universe) else universe)
+    if raw in _FROM_LIBRARY:
+        return _FROM_LIBRARY[raw]
+    return re.sub(r"(?<!^)(?=[A-Z])", "-", raw).lower()
 
 
 def default_universe() -> UniverseChoice | None:

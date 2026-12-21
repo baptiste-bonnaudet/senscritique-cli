@@ -296,6 +296,25 @@ def test_universe_is_translated_at_the_boundary() -> None:
     assert client.resolve_universe(UniverseChoice.BOOK) is Universe.BOOK
 
 
+@pytest.mark.parametrize(
+    ("value", "label"),
+    [
+        (Universe.COMIC_BOOK, "comic-book"),
+        (Universe.MUSIC_ALBUM, "music-album"),
+        (Universe.MUSIC_TRACK, "music-track"),
+        (Universe.GAME, "game"),
+        ("comicBook", "comic-book"),
+        ("tvShow", "tv-show"),
+        ("movie", "movie"),
+        (None, ""),
+    ],
+)
+def test_universe_label_spells_every_universe(
+    value: Universe | str | None, label: str
+) -> None:
+    assert client.universe_label(value) == label
+
+
 def test_universe_falls_back_to_the_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
