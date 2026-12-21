@@ -33,8 +33,6 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # ---- runtime ----------------------------------------------------------------
 FROM python:3.13-slim AS runtime
 
-LABEL maintainer="baptiste.bonnaudet@gmail.com"
-
 RUN useradd --create-home --uid 1001 app
 
 COPY --from=builder --chown=app:app /app /app
