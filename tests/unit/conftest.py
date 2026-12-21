@@ -16,6 +16,7 @@ A typical test::
 
 from __future__ import annotations
 
+import inspect
 import sys
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -66,7 +67,10 @@ class FakeSensCritique:
         if not hasattr(SensCritiqueSync, name):
             raise AttributeError(f"the library has no method {name!r}")
 
+        signature = inspect.signature(getattr(SensCritiqueSync, name))
+
         def call(*args: Any, **kwargs: Any) -> Any:
+            signature.bind(None, *args, **kwargs)
             self.calls.append(Call(name, args, kwargs))
             if name not in self.returns:
                 raise AssertionError(
