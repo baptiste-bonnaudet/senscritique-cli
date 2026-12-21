@@ -378,3 +378,11 @@ def test_skipped_items_are_counted_not_printed(
 
     assert capsys.readouterr().err == ""
     assert logger.skipped_count() == 2
+
+
+def test_the_fake_rejects_calls_the_library_would_reject() -> None:
+    fake = FakeSensCritique()
+    fake.returns["search"] = []
+
+    with pytest.raises(TypeError):
+        fake.search("dune", bogus=1)
