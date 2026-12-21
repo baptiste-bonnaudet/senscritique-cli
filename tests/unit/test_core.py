@@ -296,6 +296,12 @@ def test_universe_is_translated_at_the_boundary() -> None:
     assert client.resolve_universe(UniverseChoice.BOOK) is Universe.BOOK
 
 
+def test_universe_label_covers_the_universes_the_cli_cannot_choose() -> None:
+    assert client.universe_label(Universe.COMIC_BOOK) == "comic-book"
+    assert client.universe_label(Universe.MUSIC_ALBUM) == "music-album"
+    assert client.universe_label(Universe.GAME) == "game"
+
+
 def test_universe_falls_back_to_the_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

@@ -158,6 +158,18 @@ def test_collection_renders_as_a_table(
     assert result.stdout == snapshot
 
 
+def test_collection_renders_a_comic_book_item(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    comic = work(title="Maus", universe=Universe.COMIC_BOOK)
+    fake.returns["collection"] = [collection_item(work=comic)]
+
+    result = invoke("user", "collection", "bbo8")
+
+    assert result.exit_code == 0
+    assert "Maus" in result.stdout
+
+
 def test_collection_renders_as_csv(
     invoke: Callable[..., Result],
     fake: FakeSensCritique,

@@ -32,12 +32,12 @@ recipes, but there is no `man sc`. Typer has no man output of its own, so this
 means either rendering the same tree from `_reference.py` into roff, or running
 the Markdown through pandoc at release time.
 
-## Universes beyond the three the library maps
+## Universes beyond the three CLI choices
 
-The CLI supports whatever `senscritique.Universe` exposes. Game, comic, album
-and track are deferred in the library's own roadmap. When it maps them,
-`UniverseChoice` in `client.py` is the only place that needs the new kebab-case
-spellings.
+The library now maps game, comic book, music album and music track, and the CLI
+renders them (kebab-case, for example `comic-book`) in output. They are not yet
+accepted by `--universe`: add them to `UniverseChoice` in `client.py` once each
+command is checked against them end to end.
 
 ## Authenticated operations
 
@@ -47,9 +47,9 @@ email and a password, holds the session in memory, and adds thirteen writes
 (rate, wishlist, mark finished, set the finished date, recommend, set in
 progress, like a person, and the undo of each) plus four reads that need a
 session. See the library's
-[docs/api/auth.md](https://github.com/baptiste-bonnaudet/senscritique-python-library/blob/4689534e1d9715d37abc8c90c050c6e85c00751b/docs/api/auth.md) for the
+[docs/api/auth.md](https://github.com/baptiste-bonnaudet/senscritique-python-library/blob/ddabbd7d90c8295e976f9148870ca05ffbdf68d2/docs/api/auth.md) for the
 verified contract and
-[ADR 0001](https://github.com/baptiste-bonnaudet/senscritique-python-library/blob/4689534e1d9715d37abc8c90c050c6e85c00751b/docs/adr/0001-authenticated-writes.md)
+[ADR 0001](https://github.com/baptiste-bonnaudet/senscritique-python-library/blob/ddabbd7d90c8295e976f9148870ca05ffbdf68d2/docs/adr/0001-authenticated-writes.md)
 for why it landed as an opt-in subclass rather than in the default client.
 
 Two things become possible here, and they are separable.
