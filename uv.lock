@@ -831,7 +831,7 @@ dev = [
 requires-dist = [
     { name = "python-json-logger", specifier = ">=3.1" },
     { name = "senscritique", git = "https://github.com/baptiste-bonnaudet/senscritique-python-library?rev=4689534e1d9715d37abc8c90c050c6e85c00751b" },
-    { name = "typer", specifier = ">=0.15" },
+    { name = "typer", specifier = ">=0.29" },
 ]
 
 [package.metadata.requires-dev]
