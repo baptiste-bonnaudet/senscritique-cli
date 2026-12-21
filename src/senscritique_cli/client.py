@@ -26,10 +26,6 @@ class UniverseChoice(StrEnum):
     def to_library(self) -> Universe:
         return Universe(_TO_LIBRARY[self])
 
-    @classmethod
-    def from_library(cls, universe: Universe | str) -> UniverseChoice:
-        return cls(_FROM_LIBRARY.get(str(universe), str(universe)))
-
 
 _TO_LIBRARY: Final[dict[UniverseChoice, str]] = {
     UniverseChoice.MOVIE: Universe.MOVIE.value,
