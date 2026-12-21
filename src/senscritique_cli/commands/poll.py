@@ -7,7 +7,7 @@ from typing import Annotated, Final
 
 import typer
 
-from ..client import build_client, default_universe
+from ..client import build_client, resolve_universe_optional
 from ..options import (
     DEFAULT_LIMIT,
     AllOpt,
@@ -114,11 +114,9 @@ def browse(
 ) -> None:
     """Browse polls, across every universe unless one is given."""
     start(fmt, verbose, log_json)
-    resolved = universe or default_universe()
-    lib_universe = resolved.to_library() if resolved is not None else None
     with build_client() as sc:
         results = sc.polls(
-            lib_universe,
+            resolve_universe_optional(universe),
             limit=limit,
             offset=offset,
             sort_by=sort_by,

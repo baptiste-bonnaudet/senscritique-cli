@@ -92,6 +92,7 @@ WORK_COLUMNS: Final[Columns] = (
     col("Universe", lambda work: universe_label(work.universe)),
 )
 
+
 def _list_label(record: Any) -> object:
     return getattr(record, "label", None) or getattr(record, "title", None)
 

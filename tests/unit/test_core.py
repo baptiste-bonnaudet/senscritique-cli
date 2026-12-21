@@ -308,6 +308,15 @@ def test_missing_universe_falls_back_to_movie() -> None:
     assert client.resolve_universe(None) is Universe.MOVIE
 
 
+def test_an_optional_universe_spans_every_universe_when_unset(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert client.resolve_universe_optional(None) is None
+    assert client.resolve_universe_optional(UniverseChoice.BOOK) is Universe.BOOK
+    monkeypatch.setenv(client.ENV_UNIVERSE, "tv-show")
+    assert client.resolve_universe_optional(None) is Universe.TV_SHOW
+
+
 def test_an_unusable_environment_universe_is_a_usage_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
