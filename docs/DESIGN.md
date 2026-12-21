@@ -22,8 +22,8 @@ they get an `--all` flag.
 
 The CLI supports the three universes the library maps today (`movie`, `tv-show`,
 `book`). The other four (game, comic, album, track) are deferred in the library's
-own roadmap; the CLI does not anticipate them or maintain a parallel mapping, and
-they appear here automatically when the library grows.
+own roadmap; the CLI does not anticipate them, and supporting them means adding
+their spellings to `UniverseChoice` once the library maps them.
 
 ## Command surface
 
@@ -73,6 +73,16 @@ Three placements are worth explaining:
   111 is `top chart <universe>` and not the shorter `top <universe>`: a Click
   group parses its first positional as a subcommand name, so the two cannot
   coexist.
+- **`search <query>`** hits that same wall, since the group also holds `search
+  users` and friends. Here the bare form was kept rather than renamed, because
+  searching is the most-typed command in the tool and `sc search dune` is how
+  people will reach for it. A group class sends an unrecognised first argument
+  to the `works` command, so `sc search dune` and `sc search works dune` are the
+  same thing. The cost is that a query colliding with a subcommand name resolves
+  to the subcommand: `sc search users` is a usage error about a missing query,
+  not a search for the word "users", which needs `sc search works users`. It
+  fails loudly rather than quietly doing the wrong thing, and both behaviours
+  are pinned by tests.
 - **`discover`** stays at the top level rather than under `browse`, because it is
   the entry point people reach for most casually.
 
@@ -80,8 +90,7 @@ Three placements are worth explaining:
 
 The command is `senscritique`, with `sc` installed as a second console script for
 interactive use. The distribution is `senscritique-cli` and the import package is
-`senscritique_cli`, since the library already owns the plain `senscritique` name
-on PyPI.
+`senscritique_cli`, matching the library's `senscritique` import name.
 
 The CLI says **person** where the library says `contact`. The library's name is
 faithful to the GraphQL API and stays internal; the user-facing layer gets the
@@ -90,8 +99,12 @@ is what the API's `contact` actually covers. This sets the precedent: the CLI ma
 rename any API-derived term, and [CONTEXT.md](../CONTEXT.md) records the mapping.
 
 Universes are spelled in kebab-case (`tv-show`, not the API's `tvShow`) and
-translated at the boundary. There is no built-in default; `SENSCRITIQUE_UNIVERSE`
-supplies one when set.
+translated at the boundary. Where a universe is optional, it comes from the
+flag, else `SENSCRITIQUE_UNIVERSE`, else `movie`, which is the same default the
+library's own operations carry. An earlier draft made the CLI refuse to guess
+and error instead, but that put a flag on every ranking and listing command for
+no gain. Commands that legitimately span universes (`search`, `poll browse`,
+`person works`, `browse franchise`) still pass nothing and search everywhere.
 
 ## Output
 
@@ -189,13 +202,15 @@ stays out of default CI, mirroring the library's arrangement.
 
 ## Relationship to the library
 
-The CLI depends on `senscritique>=0.1` from PyPI. Locally, `[tool.uv.sources]`
-overrides that with an editable path to the sibling checkout, so library changes
-are picked up without a release.
+The CLI depends on the library as a direct `git+https` reference pinned to one
+commit, so uv, pip, a fresh clone and CI all resolve the same library. Picking up
+library changes means bumping that commit.
 
-This means **the library must be published to PyPI before the CLI can be
-released**, though not before it can be built.
+**Neither package is published to PyPI.** The `senscritique` name there belongs
+to an unrelated project, so a name-only requirement would pull the wrong library,
+and PyPI refuses packages with direct references anyway. Releases go to GitHub
+and installs use `git+https`.
 
-The CLI does not work around library gaps. Missing universes, unmapped fields and
-auth-gated operations are the library's to fix, and the CLI simply exposes what
-exists.
+The CLI does not work around library gaps: missing universes and unmapped fields
+are the library's to fix. Authenticated operations exist in the library and are
+deferred CLI work (see [ROADMAP.md](../ROADMAP.md)).

@@ -1,0 +1,66 @@
+# serializer version: 1
+# name: test_browse_renders_as_a_table
+  '''
+  Id	Label	Description	Answers	Participants	Url
+  42	Best films of the 1920s	A vote on the decade's finest films.	137	412	https://www.senscritique.com/sondage/42
+  
+  '''
+# ---
+# name: test_show_json_dumps_the_model_faithfully
+  '''
+  {
+    "id": 42,
+    "label": "Best films of the 1920s",
+    "description": "A vote on the decade's finest films.",
+    "url": "https://www.senscritique.com/sondage/42",
+    "universe_id": 1,
+    "answers_count": 137,
+    "participation_count": 412
+  }
+  
+  '''
+# ---
+# name: test_show_renders_as_a_table
+  '''
+  Id	42
+  Label	Best films of the 1920s
+  Description	A vote on the decade's finest films.
+  Answers	137
+  Participants	412
+  Url	https://www.senscritique.com/sondage/42
+  
+  '''
+# ---
+# name: test_show_renders_with_rich_when_a_terminal
+  '''
+  Id            42                                     
+  Label         Best films of the 1920s                
+  Description   A vote on the decade's finest films.   
+  Answers       137                                    
+  Participants  412                                    
+  Url           https://www.senscritique.com/sondage/42
+  
+  '''
+# ---
+# name: test_top_renders_as_a_table
+  '''
+  Id	Label	Description	Answers	Participants	Url
+  42	Best films of the 1920s	A vote on the decade's finest films.	137	412	https://www.senscritique.com/sondage/42
+  
+  '''
+# ---
+# name: test_works_csv
+  '''
+  id,title,original_title,year,url,rating,universe
+  451178,L'Aurore,Sunrise,1927,,8.1,movie
+  
+  '''
+# ---
+# name: test_works_renders_as_a_table
+  '''
+  Id	Title	Original title	Year	Rating	Universe
+  1	First	Sunrise	1927	8.1	movie
+  2	Second	Sunrise	1927	8.1	movie
+  
+  '''
+# ---

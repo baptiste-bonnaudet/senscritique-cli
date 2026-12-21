@@ -1,0 +1,76 @@
+# serializer version: 1
+# name: test_collection_renders_as_a_table
+  '''
+  Title	Original title	Year	My rating	Done on	Reviewed
+  L'Aurore	Sunrise	1927	8	2020-05-01	true
+  
+  '''
+# ---
+# name: test_collection_renders_as_csv
+  '''
+  work.id,work.title,work.original_title,work.year,work.url,work.rating,work.universe,action,user_rating,date_done,is_reviewed,review_url
+  451178,L'Aurore,Sunrise,1927,,8.1,movie,DONE,8,2020-05-01,true,
+  
+  '''
+# ---
+# name: test_profile_renders_as_a_table
+  '''
+  Username	bbo8
+  Display name	Baptiste
+  Member since	2010-03-01T00:00:00+00:00
+  Url	https://www.senscritique.com/bbo8
+  Ratings	900
+  Reviews	15
+  Lists	3
+  Followers	12
+  Collection	1030
+  
+  '''
+# ---
+# name: test_profile_renders_as_json
+  '''
+  {
+    "id": 42,
+    "username": "bbo8",
+    "display_name": "Baptiste",
+    "url": "https://www.senscritique.com/bbo8",
+    "description": null,
+    "date_created": "2010-03-01T00:00:00Z",
+    "avatar_url": null,
+    "backdrop_url": null,
+    "stats": {
+      "collection_count": 1030,
+      "diary_count": null,
+      "follower_count": 12,
+      "list_count": 3,
+      "poll_count": null,
+      "top_count": null,
+      "rating_count": 900,
+      "review_count": 15,
+      "scout_count": null
+    },
+    "rating_counts": {
+      "movie": 800,
+      "book": 100
+    },
+    "wish_counts": {
+      "movie": 20
+    }
+  }
+  
+  '''
+# ---
+# name: test_profile_renders_with_rich_when_a_tty
+  '''
+  Username      bbo8                             
+  Display name  Baptiste                         
+  Member since  2010-03-01T00:00:00+00:00        
+  Url           https://www.senscritique.com/bbo8
+  Ratings       900                              
+  Reviews       15                               
+  Lists         3                                
+  Followers     12                               
+  Collection    1030                             
+  
+  '''
+# ---
