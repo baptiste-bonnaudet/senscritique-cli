@@ -362,3 +362,30 @@ def test_review_unknown_id_exits_not_found(
     result = invoke("work", "review", "999999")
 
     assert result.exit_code == 3
+
+
+HOSTILE = "[link=https://evil.example]Dune[/link] \x1b]0;pwned\x07 \x1b[2J [/oops]"
+
+
+def test_remote_text_cannot_inject_markup_or_escapes_on_a_tty(
+    tty: None, invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["work_reviews"] = [review(title=HOSTILE)]
+
+    result = invoke("work", "reviews", "451178", "-f", "table")
+
+    assert result.exit_code == 0
+    assert "\x1b]" not in result.stdout
+    assert "\x1b[2J" not in result.stdout
+
+
+def test_remote_text_cannot_inject_escapes_in_plain_output(
+    invoke: Callable[..., Result], fake: FakeSensCritique
+) -> None:
+    fake.returns["work_reviews"] = [review(title=HOSTILE)]
+
+    result = invoke("work", "reviews", "451178")
+
+    assert result.exit_code == 0
+    assert "\x1b" not in result.stdout
+    assert "\x07" not in result.stdout

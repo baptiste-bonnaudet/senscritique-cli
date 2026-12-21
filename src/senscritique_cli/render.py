@@ -20,6 +20,7 @@ from __future__ import annotations
 import csv
 import datetime
 import json
+import re
 import sys
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
@@ -31,6 +32,7 @@ from typing import IO, Any, Final
 from pydantic import BaseModel
 from rich.console import Console
 from rich.table import Table
+from rich.text import Text
 
 from .client import universe_label
 
@@ -212,9 +214,16 @@ def _console(stream: IO[str]) -> Console:
     return Console(file=stream, highlight=False, soft_wrap=False)
 
 
+# Remote text is user-authored, so terminal control codes are never passed on.
+_CONTROL: Final = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+
+
 def _plain(value: str) -> str:
-    """A cell safe to put between tabs."""
-    return value.replace("\t", " ").replace("\r", " ").replace("\n", " ")
+    return _CONTROL.sub(" ", value)
+
+
+def _cell(value: object) -> Text:
+    return Text(_plain(text(value)))
 
 
 def _write_table(
@@ -230,7 +239,7 @@ def _write_table(
     for column in columns:
         table.add_column(column.header, overflow="ellipsis", no_wrap=True)
     for record in records:
-        table.add_row(*(text(column.get(record)) for column in columns))
+        table.add_row(*(_cell(column.get(record)) for column in columns))
     _console(stream).print(table)
 
 
@@ -246,7 +255,7 @@ def _write_detail(
     table.add_column(style="bold", no_wrap=True)
     table.add_column(overflow="fold")
     for column in columns:
-        table.add_row(column.header, text(column.get(record)))
+        table.add_row(column.header, _cell(column.get(record)))
     _console(stream).print(table)
 
 
