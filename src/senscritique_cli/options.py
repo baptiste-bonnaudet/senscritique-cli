@@ -130,7 +130,7 @@ def collect[T](
     all_: bool = False,
     label: str = "items",
 ) -> list[T]:
-    """Materialise a listing; only ``--all`` passes ``--limit`` (rate limits)."""
+    """Materialise a listing, capped at --limit unless --all (rate-limited runs)."""
     ceiling = None if all_ else (limit or DEFAULT_LIMIT)
     if all_:
         note(
